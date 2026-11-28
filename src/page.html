@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="{{DIR}}" class="scroll-pt-20">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{t.meta.title}}</title>
+    <meta name="description" content="{{t.meta.description}}" />
+    <meta name="keywords" content="{{t.meta.keywords}}" />
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c867e" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{t.app.name}}" />
+    <meta property="og:title" content="{{t.meta.ogTitle}}" />
+    <meta property="og:description" content="{{t.meta.ogDescription}}" />
+    <meta property="og:url" content="{{CANONICAL}}" />
+    <meta property="og:image" content="{{OG_IMAGE}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{t.meta.ogTitle}}" />
+    <meta property="og:locale" content="{{OG_LOCALE}}" />
+{{OG_ALTERNATES}}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{t.meta.ogTitle}}" />
+    <meta name="twitter:description" content="{{t.meta.ogDescription}}" />
+    <meta name="twitter:image" content="{{OG_IMAGE}}" />
+
+{{HREFLANG}}
+
+    <link rel="icon" href="{{ASSET_PREFIX}}assets/icon/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{{ASSET_PREFIX}}assets/icon/apple-touch-icon.png" />
+    <link rel="manifest" href="{{ASSET_PREFIX}}assets/site.webmanifest" />
+
+    <link rel="stylesheet" href="{{ASSET_PREFIX}}assets/css/app.css{{CSS_VERSION}}" />
+
+    <script type="application/ld+json">{{JSONLD}}</script>
+
+    <!-- Applies the saved theme before first paint. A separate file rather than
+         an inline block, which is what keeps script-src at a plain 'self'. -->
+    <script src="{{ASSET_PREFIX}}assets/js/theme.js"></script>
+{{GA4}}
+  </head>
+
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-veil-600 focus:px-4 focus:py-2 focus:text-white"
+      >{{t.a11y.skip}}</a
+    >
+
+{{HEADER}}
+
+    <main class="mx-auto max-w-content px-4 pb-16 pt-6 sm:px-6">
+      <!-- Everything a first-time visitor needs and an editing user does not.
+           Hidden the moment an image is open, so the tool gets the window
+           rather than sitting below a permanent headline. The initial state is
+           what a crawler sees, so nothing here is lost to search. -->
+      <section id="intro">
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 id="content" class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">{{t.h1}}</h1>
+        <p class="mx-auto mt-3 max-w-2xl text-pretty text-base text-ink-600 dark:text-ink-300">{{t.lede}}</p>
+        <p class="mt-3">
+          <span class="badge">{{t.app.badgeOffline}}</span>
+          <span class="badge">{{t.app.badgeNoUpload}}</span>
+          <span class="badge">{{t.app.badgeFree}}</span>
+        </p>
+      </div>
+
+      <!-- Drop target. Stays in the document once an image is loaded, shrunk
+           to a thin strip, so replacing the picture needs no mode change. -->
+      <div id="dropzone" class="dropzone mt-8">
+        <!-- One input, two labels. A second <input type="file"> would need its
+             own change handler, and the obvious shortcut for that is an inline
+             onchange attribute — which would force 'unsafe-inline' into
+             script-src for the whole site. `for=` costs nothing and keeps the
+             CSP at a plain 'self'. -->
+        <input id="file" type="file" accept="image/*" multiple class="sr-only" />
+        <div class="dropzone-full">
+          <p class="text-lg font-semibold">{{t.pick.heading}}</p>
+          <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">{{t.pick.hint}}</p>
+          <p class="mt-5">
+            <label for="file" class="btn-primary cursor-pointer">{{t.pick.button}}</label>
+          </p>
+          <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">{{t.pick.privacy}}</p>
+        </div>
+        <div class="dropzone-compact flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm text-ink-600 dark:text-ink-300">{{t.pick.replaceHint}}</span>
+          <label for="file" class="btn-secondary cursor-pointer">{{t.pick.replaceButton}}</label>
+        </div>
+      </div>
+      </section>
+
+      <!-- The tool, revealed once a picture is loaded. -->
+      <div id="editor" hidden class="editor-shell">
+
+        <!-- Document bar. Everything that acts on the image as a whole rather
+             than on one region lives here, which is what keeps the palette
+             about redaction and nothing else. -->
+        <div class="tool-bar">
+          <div class="tool-file min-w-0 flex-1">
+            <p id="file-name" class="truncate text-sm font-semibold"></p>
+            <p id="file-meta" class="text-xs text-ink-500 dark:text-ink-400"></p>
+          </div>
+
+          <div class="tool-group">
+            <button id="undo" type="button" class="btn-icon-sm" aria-label="{{t.action.undo}}" title="{{t.action.undo}}" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h8a6 6 0 110 12H8" /></svg>
+            </button>
+            <button id="redo" type="button" class="btn-icon-sm" aria-label="{{t.action.redo}}" title="{{t.action.redo}}" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 9h-8a6 6 0 100 12h4" /></svg>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <button id="zoom-out" type="button" class="btn-icon-sm" aria-label="{{t.action.zoomOut}}" title="{{t.action.zoomOut}}">&minus;</button>
+            <span id="zoom-level" class="min-w-[3.25rem] text-center font-mono text-xs tabular-nums">100%</span>
+            <button id="zoom-in" type="button" class="btn-icon-sm" aria-label="{{t.action.zoomIn}}" title="{{t.action.zoomIn}}">+</button>
+            <button id="zoom-fit" type="button" class="btn-icon-sm w-auto px-2">{{t.action.fit}}</button>
+          </div>
+
+          <!-- The only route to the file picker while an image is open.
+               It used to live in the filmstrip, which appears at two
+               images, so a second image could never be added. -->
+          <button id="compare-toggle" type="button" class="btn-secondary whitespace-nowrap" aria-pressed="false">{{t.action.compare}}</button>
+          <label for="file" class="btn-secondary cursor-pointer whitespace-nowrap">{{t.batch.add}}</label>
+          <button id="close-image" type="button" class="btn-secondary">{{t.action.closeImage}}</button>
+        </div>
+
+        <!-- The images in the batch. Hidden while there is only one, because a
+             strip of one is a row of furniture that explains nothing. -->
+        <div id="filmstrip-wrap" hidden class="filmstrip-wrap">
+          <ul id="filmstrip" class="filmstrip" role="list" aria-label="{{t.batch.heading}}"></ul>
+          <div class="flex shrink-0 items-center gap-2">
+            <button id="batch-detect" type="button" class="btn-ghost whitespace-nowrap text-xs">{{t.batch.detectAll}}</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <!-- Canvas. Owns the viewport and its own zoom, so the page itself
+               stops scrolling while an image is open. -->
+          <section class="stage-col" aria-label="{{t.a11y.canvas}}">
+            <div id="stage" class="stage">
+              <div id="stage-inner" class="stage-inner">
+                <!-- Redacted pixels. Never receives pointer events. -->
+                <canvas id="preview" width="16" height="16"></canvas>
+                <!-- The untouched original, revealed by the wipe. A third
+                     canvas rather than a re-render, so dragging the divider
+                     costs nothing and the redacted pixels are never
+                     recomputed just to look at them. -->
+                <canvas id="compare" width="16" height="16" hidden></canvas>
+                <!-- Handles and outlines. Never exported, so a handle can never
+                     be baked into somebody's published file. -->
+                <canvas id="overlay" width="16" height="16" aria-label="{{t.a11y.overlay}}" role="application"></canvas>
+              </div>
+
+              <!-- Download progress. Overlaid on the canvas rather than written
+                   into a status line, because 13.6 MiB arriving as one sentence
+                   whose number changes reads as a hung tab. -->
+              <div id="loader" hidden class="loader">
+                <div class="loader-card">
+                  <p id="loader-phase" class="text-sm font-semibold"></p>
+                  <div class="progress mt-3" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="loader-track">
+                    <div id="loader-bar" class="progress-bar"></div>
+                  </div>
+                  <p id="loader-detail" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                  <p id="loader-note" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+                  <button id="loader-cancel" type="button" class="btn-ghost mt-3 w-full text-xs">{{t.det.cancel}}</button>
+                </div>
+              </div>
+              <div id="compare-divider" hidden class="compare-divider">
+                <span class="compare-grip" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <p id="status" role="status" aria-live="polite" class="mt-2 text-sm"></p>
+            <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{{t.app.canvasHint}}</p>
+          </section>
+
+          <!-- Tool palette -->
+          <aside class="palette">
+            <div class="tablist" role="tablist" aria-label="{{t.a11y.overlay}}">
+              <button class="tab" data-tab="draw" role="tab" aria-selected="true" type="button">{{t.tab.draw}}</button>
+              <button class="tab" data-tab="style" role="tab" aria-selected="false" tabindex="-1" type="button">{{t.tab.style}}</button>
+              <button class="tab" data-tab="detect" role="tab" aria-selected="false" tabindex="-1" type="button">{{t.tab.detect}}</button>
+              <button class="tab" data-tab="meta" role="tab" aria-selected="false" tabindex="-1" type="button">{{t.tab.info}}</button>
+              <button class="tab" data-tab="save" role="tab" aria-selected="false" tabindex="-1" type="button">{{t.tab.save}}</button>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <!-- ----------------------------- Draw ---------------------------- -->
+            <div data-panel="draw" class="panel">
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.shape.heading}}</h2>
+                <div class="mt-3 grid grid-cols-3 gap-2">
+                  <button type="button" class="toggle px-2 text-xs" data-tool="rect" aria-pressed="true">{{t.shape.rect}}</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="ellipse" aria-pressed="false">{{t.shape.ellipse}}</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="lasso" aria-pressed="false">{{t.shape.lasso}}</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="polygon" aria-pressed="false">{{t.shape.polygon}}</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="brush" aria-pressed="false">{{t.shape.brush}}</button>
+                </div>
+                <button id="whole-image" type="button" class="btn-secondary mt-2 w-full text-xs">{{t.shape.whole}}</button>
+                <p id="tool-hint" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+
+                <div id="brush-row" class="mt-4" hidden>
+                  <label class="field-label" for="brush-size">
+                    {{t.shape.brushSize}}
+                    <span id="brush-label" class="field-value"></span>
+                  </label>
+                  <input id="brush-size" class="range" type="range" min="4" max="120" step="1" />
+                </div>
+              </div>
+              <div class="card">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h2 class="text-sm font-bold">{{t.out.regionsHeading}}</h2>
+                  <span id="region-count" class="field-value"></span>
+                </div>
+                <p id="region-empty" class="mt-2 text-xs text-ink-500 dark:text-ink-400">{{t.out.regionsEmpty}}</p>
+                <ul id="region-list" class="mt-3 grid gap-1.5" role="list"></ul>
+                <button id="duplicate" type="button" class="btn-ghost mt-2 w-full text-xs">{{t.action.duplicate}}</button>
+                <button id="snap-text" type="button" class="btn-ghost mt-1 w-full text-xs">{{t.action.snap}}</button>
+                <button id="keep-face" type="button" class="btn-secondary mt-2 w-full text-xs">{{t.keep.button}}</button>
+                <button id="select-all" type="button" class="btn-ghost mt-2 w-full text-xs">{{t.action.selectAll}}</button>
+              </div>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <div data-panel="style" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.redact.heading}}</h2>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <button type="button" class="toggle" data-style="bar" aria-pressed="false">{{t.redact.style.bar}}</button>
+                  <button type="button" class="toggle" data-style="blur" aria-pressed="false">{{t.redact.style.blur}}</button>
+                  <button type="button" class="toggle" data-style="pixelate" aria-pressed="false">{{t.redact.style.pixelate}}</button>
+                  <button type="button" class="toggle" data-style="fill" aria-pressed="false">{{t.redact.style.fill}}</button>
+                </div>
+                <details class="why mt-2">
+                  <summary>{{t.common.why}}</summary>
+                  <p>{{t.redact.safetyExplain}}</p>
+                </details>
+
+                <div id="preset-row" class="mt-4">
+                  <span class="field-label">{{t.preset.heading}}</span>
+                  <div class="mt-1.5 grid grid-cols-3 gap-2">
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="light" aria-pressed="false">{{t.preset.light}}</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="strong" aria-pressed="false">{{t.preset.strong}}</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="max" aria-pressed="false">{{t.preset.max}}</button>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="strength">
+                    {{t.redact.strength}}
+                    <span id="strength-label" class="field-value"></span>
+                  </label>
+                  <input id="strength" class="range" type="range" min="0" max="100" step="1" />
+                </div>
+
+                <div id="fill-colour-row" class="mt-4" hidden>
+                  <label class="field-label" for="fill-colour">{{t.redact.fillColour}}</label>
+                  <input id="fill-colour" type="color" class="colour-input mt-1" value="#000000" />
+                  <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{{t.redact.fillHint}}</p>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="feather">
+                    {{t.redact.feather}}
+                    <span id="feather-label" class="field-value"></span>
+                  </label>
+                  <input id="feather" class="range" type="range" min="0" max="35" step="1" />
+                  <details class="why mt-2">
+                    <summary>{{t.common.why}}</summary>
+                    <p>{{t.redact.featherHint}}</p>
+                  </details>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="pad">
+                    {{t.redact.pad}}
+                    <span id="pad-label" class="field-value"></span>
+                  </label>
+                  <input id="pad" class="range" type="range" min="0" max="60" step="1" />
+                  <details class="why mt-2">
+                    <summary>{{t.common.why}}</summary>
+                    <p>{{t.redact.padHint}}</p>
+                  </details>
+                </div>
+
+                <label class="check mt-4 text-xs">
+                  <input id="invert" type="checkbox" />
+                  <span>{{t.invert.label}}</span>
+                </label>
+                <p id="invert-warn" hidden class="note mt-2">{{t.invert.warn}}</p>
+                <button id="apply-all" type="button" class="btn-secondary mt-3 w-full text-xs">{{t.redact.applyToAll}}</button>
+                <button id="clear" type="button" class="btn-ghost mt-2 w-full">{{t.redact.clearAll}}</button>
+              </div>
+            </div>
+            <!-- ---------------------------- Detect --------------------------- -->
+            <div data-panel="detect" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.det.heading}}</h2>
+                <details class="why mt-2">
+                  <summary>{{t.common.why}}</summary>
+                  <p>{{t.det.explain}}</p>
+                </details>
+                <button id="detect" type="button" class="btn-primary mt-3 w-full">{{t.det.button}}</button>
+                <label class="check mt-2 text-xs">
+                  <input id="auto-blur" type="checkbox" />
+                  <span>{{t.auto.blur}}</span>
+                </label>
+                <div class="mt-4">
+                  <label class="field-label" for="threshold">
+                    {{t.det.threshold}}
+                    <span id="threshold-label" class="field-value"></span>
+                  </label>
+                  <input id="threshold" class="range" type="range" min="20" max="95" step="1" />
+                  <details class="why mt-2">
+                    <summary>{{t.common.why}}</summary>
+                    <p>{{t.det.thresholdHint}}</p>
+                  </details>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.find.heading}}</h2>
+                <details class="why mt-2">
+                  <summary>{{t.common.why}}</summary>
+                  <p>{{t.find.explain}}</p>
+                </details>
+                <button id="find-text" type="button" class="btn-secondary mt-3 w-full">{{t.find.button}}</button>
+                <div class="mt-4">
+                  <label class="field-label" for="find-sensitivity">
+                    {{t.find.sensitivity}}
+                    <span id="find-sensitivity-label" class="field-value"></span>
+                  </label>
+                  <input id="find-sensitivity" class="range" type="range" min="50" max="250" step="5" />
+                </div>
+                <p class="note mt-3">{{t.find.review}}</p>
+              </div>
+            </div>
+
+            <!-- --------------------------- Metadata -------------------------- -->
+            <div data-panel="meta" class="panel" hidden>
+              <div id="metadata" class="card" data-severity="none">
+                <h2 class="metadata-head text-sm font-bold">{{t.exif.heading}}</h2>
+                <p id="metadata-summary" class="mt-2 text-xs text-ink-600 dark:text-ink-300"></p>
+                <ul id="metadata-list" class="mt-2" role="list"></ul>
+                <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">{{t.exif.strippedNote}}</p>
+              </div>
+            </div>
+
+            <!-- ----------------------------- Save ---------------------------- -->
+            <div data-panel="save" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.plat.heading}}</h2>
+                <select id="platform" class="select mt-2">
+                  <option value="">{{t.plat.none}}</option>
+                </select>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.out.heading}}</h2>
+                <div class="mt-3">
+                  <label class="field-label" for="format">{{t.out.format}}</label>
+                  <select id="format" class="select mt-1">
+                    <option value="png">{{t.out.formatPng}}</option>
+                    <option value="jpeg">{{t.out.formatJpeg}}</option>
+                    <option value="webp">{{t.out.formatWebp}}</option>
+                  </select>
+                </div>
+                <p id="format-warning" hidden class="note mt-3">{{t.out.lossyFormat}}</p>
+                <div class="mt-3">
+                  <label class="field-label" for="resize">{{t.out.resize}}</label>
+                  <select id="resize" class="select mt-1">
+                    <option value="0">{{t.out.resizeFull}}</option>
+                    <option value="2048">2048 px</option>
+                    <option value="1600">1600 px</option>
+                    <option value="1080">1080 px</option>
+                    <option value="720">720 px</option>
+                  </select>
+                  <details class="why mt-2">
+                    <summary>{{t.common.why}}</summary>
+                    <p>{{t.out.resizeHint}}</p>
+                  </details>
+                </div>
+                <div id="quality-row" class="mt-3" hidden>
+                  <label class="field-label" for="quality">
+                    {{t.out.quality}}
+                    <span id="quality-label" class="field-value"></span>
+                  </label>
+                  <input id="quality" class="range" type="range" min="40" max="100" step="1" />
+                </div>
+                <details class="why mt-2">
+                  <summary>{{t.common.why}}</summary>
+                  <p>{{t.out.note}}</p>
+                </details>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.proof.heading}}</h2>
+                <details class="why mt-2">
+                  <summary>{{t.common.why}}</summary>
+                  <p>{{t.proof.explain}}</p>
+                </details>
+                <button id="proof" type="button" class="btn-secondary mt-3 w-full">{{t.proof.button}}</button>
+                <button id="attack" type="button" class="btn-ghost mt-2 w-full text-xs">{{t.attack.button}}</button>
+                <ul id="proof-list" class="mt-3 grid gap-1.5" role="list"></ul>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">{{t.list.heading}}</h2>
+                <p class="mt-2 text-xs text-ink-600 dark:text-ink-300">{{t.list.intro}}</p>
+                <p id="list-faces" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <p id="list-meta" class="font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <ul id="checklist" class="mt-3 grid gap-1" role="list">
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i1}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i2}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i3}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i4}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i5}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i6}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i7}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i8}}</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>{{t.list.i9}}</span></label></li>
+                </ul>
+              </div>
+
+              <div id="batch-card" hidden class="card">
+                <h2 class="text-sm font-bold">{{t.batch.heading}}</h2>
+                <details class="why mt-2">
+                  <summary>{{t.common.why}}</summary>
+                  <p>{{t.batch.hint}}</p>
+                </details>
+                <button id="batch-zip" type="button" class="btn-secondary mt-3 w-full">{{t.batch.downloadAll}}</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- What a lossy redaction leaves behind, shown rather than asserted. -->
+        <div id="attack-panel" hidden class="attack-panel">
+          <div class="attack-card">
+            <h2 class="text-sm font-bold">{{t.attack.heading}}</h2>
+            <canvas id="attack-canvas" class="attack-canvas mt-3"></canvas>
+            <p id="attack-note" class="mt-3 text-xs text-ink-600 dark:text-ink-300"></p>
+            <button id="attack-close" type="button" class="btn-secondary mt-3 w-full">{{t.attack.close}}</button>
+          </div>
+        </div>
+
+        <!-- Export, pinned. The lossy-region warning rides with it, so the one
+             caveat that matters can never be scrolled out of sight. -->
+        <div class="export-bar">
+          <p id="safety-note" hidden class="note m-0 flex-1"></p>
+          <button id="export" type="button" class="btn-primary shrink-0">{{t.out.button}}</button>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>{{t.how.heading}}</h2>
+        <ol class="mt-3 grid gap-3" role="list">
+          <li class="card"><strong>{{t.how.s1Title}}</strong><br />{{t.how.s1Body}}</li>
+          <li class="card"><strong>{{t.how.s2Title}}</strong><br />{{t.how.s2Body}}</li>
+          <li class="card"><strong>{{t.how.s3Title}}</strong><br />{{t.how.s3Body}}</li>
+          <li class="card"><strong>{{t.how.s4Title}}</strong><br />{{t.how.s4Body}}</li>
+        </ol>
+
+        <h2>{{t.safety.heading}}</h2>
+        <p class="mt-3">{{t.safety.intro}}</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-start text-sm">
+            <caption class="sr-only">{{t.safety.tableCaption}}</caption>
+            <thead>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">{{t.safety.colStyle}}</th>
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">{{t.safety.colSafety}}</th>
+                <th scope="col" class="py-2 text-start font-semibold">{{t.safety.colWhy}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">{{t.redact.style.bar}}</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">{{t.safety.irreversible}}</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">{{t.safety.whyBar}}</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">{{t.redact.style.fill}}</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">{{t.safety.irreversible}}</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">{{t.safety.whyFill}}</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">{{t.redact.style.pixelate}}</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">{{t.safety.lossy}}</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">{{t.safety.whyPixelate}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-2 pe-4 text-start font-medium">{{t.redact.style.blur}}</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">{{t.safety.lossy}}</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">{{t.safety.whyBlur}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>{{t.privacy.heading}}</h2>
+        <p class="mt-3">{{t.privacy.body1}}</p>
+        <p class="mt-3">{{t.privacy.body2}}</p>
+      </section>
+
+      <!-- Internal links: the four landing-page families -->
+      <section class="mx-auto mt-16 max-w-5xl">
+        <h2 class="text-xl font-bold">{{t.links.tools}}</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+{{TOOL_LINKS}}
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">{{t.links.subjects}}</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+{{SUBJECT_LINKS}}
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">{{t.links.documents}}</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+{{DOC_LINKS}}
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">{{t.links.platforms}}</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+{{PLATFORM_LINKS}}
+        </ul>
+      </section>
+
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>{{t.common.faq}}</h2>
+        <div class="mt-3 space-y-2">
+{{FAQ_ITEMS}}
+        </div>
+      </section>
+    </main>
+
+{{FOOTER}}
+
+    <script type="application/json" id="i18n-dict">{{I18N_DICT}}</script>
+    <script type="module" src="{{ASSET_PREFIX}}assets/js/app.js"></script>
+  </body>
+</html>

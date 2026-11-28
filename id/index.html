@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="id" dir="ltr" class="scroll-pt-20">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Buramkan wajah dan sensor tangkapan layar online — tidak ada yang keluar dari peramban Anda</title>
+    <meta name="description" content="Alat gratis untuk memburamkan wajah dan menyensor gambar. Deteksi wajah otomatis, tutup teks sensitif dengan kotak hitam, dan hapus data EXIF serta GPS. Foto Anda tidak pernah meninggalkan perangkat Anda." />
+    <meta name="keywords" content="buramkan wajah, sensor tangkapan layar, blur wajah online, hapus exif, hapus gps dari foto, piksel wajah, kotak hitam sensor, anonimkan foto" />
+    <link rel="canonical" href="https://face-blur-redaction-studio.pages.dev/id/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c867e" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Face Blur &amp; Redaction Studio" />
+    <meta property="og:title" content="Buramkan wajah dan sensor tangkapan layar — tanpa mengunggah apa pun" />
+    <meta property="og:description" content="Deteksi wajah otomatis, sensor kotak hitam, dan penghapusan EXIF serta GPS, semuanya di dalam peramban Anda. Foto yang ingin Anda lindungi tidak pernah diunggah." />
+    <meta property="og:url" content="https://face-blur-redaction-studio.pages.dev/id/" />
+    <meta property="og:image" content="https://face-blur-redaction-studio.pages.dev/assets/og/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Buramkan wajah dan sensor tangkapan layar — tanpa mengunggah apa pun" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Buramkan wajah dan sensor tangkapan layar — tanpa mengunggah apa pun" />
+    <meta name="twitter:description" content="Deteksi wajah otomatis, sensor kotak hitam, dan penghapusan EXIF serta GPS, semuanya di dalam peramban Anda. Foto yang ingin Anda lindungi tidak pernah diunggah." />
+    <meta name="twitter:image" content="https://face-blur-redaction-studio.pages.dev/assets/og/cover.png" />
+
+    <link rel="alternate" hreflang="en" href="https://face-blur-redaction-studio.pages.dev/" />
+    <link rel="alternate" hreflang="es" href="https://face-blur-redaction-studio.pages.dev/es/" />
+    <link rel="alternate" hreflang="pt" href="https://face-blur-redaction-studio.pages.dev/pt/" />
+    <link rel="alternate" hreflang="fr" href="https://face-blur-redaction-studio.pages.dev/fr/" />
+    <link rel="alternate" hreflang="hi" href="https://face-blur-redaction-studio.pages.dev/hi/" />
+    <link rel="alternate" hreflang="id" href="https://face-blur-redaction-studio.pages.dev/id/" />
+    <link rel="alternate" hreflang="ar" href="https://face-blur-redaction-studio.pages.dev/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://face-blur-redaction-studio.pages.dev/" />
+
+    <link rel="icon" href="../assets/icon/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png" />
+    <link rel="manifest" href="../assets/site.webmanifest" />
+
+    <link rel="stylesheet" href="../assets/css/app.css?v=9e583f10" />
+
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Face Blur & Redaction Studio","alternateName":"Buramkan wajah dan sensor tangkapan layar online — tidak ada yang keluar dari peramban Anda","url":"https://face-blur-redaction-studio.pages.dev/id/","description":"Alat gratis untuk memburamkan wajah dan menyensor gambar. Deteksi wajah otomatis, tutup teks sensitif dengan kotak hitam, dan hapus data EXIF serta GPS. Foto Anda tidak pernah meninggalkan perangkat Anda.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any browser","browserRequirements":"Requires JavaScript","inLanguage":"id","isAccessibleForFree":true,"isFamilyFriendly":true,"image":"https://face-blur-redaction-studio.pages.dev/assets/og/cover.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Deteksi wajah otomatis","Kotak sensor manual","Penghapusan EXIF dan GPS","Berjalan sepenuhnya offline"],"permissions":"none","storageRequirements":"Local browser storage only"},{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah foto saya diunggah ke suatu tempat?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Halaman ini adalah berkas statis tanpa backend yang bisa menerima unggahan. Gambar Anda dibuka oleh peramban, disunting di memori, dan disimpan kembali ke perangkat Anda. Anda bisa membuktikannya dengan memuat halaman, memutus sambungan internet, lalu memakai alat ini seperti biasa."}},{"@type":"Question","name":"Bisakah wajah yang diburamkan atau dipikselasi dipulihkan?","acceptedAnswer":{"@type":"Answer","text":"Kadang bisa — dan itulah sebabnya alat ini mengatakannya terang-terangan. Memburamkan adalah operasi matematis yang pada prinsipnya bisa dibalik, dan area terpikselasi tetap merupakan gambar beresolusi rendah dari apa pun yang ada di bawahnya. Untuk apa pun yang benar-benar tidak boleh bisa dipulihkan, seperti nomor rekening atau wajah dalam konteks sensitif, gunakan kotak hitam, yang mengganti pikselnya sepenuhnya."}},{"@type":"Question","name":"Metadata apa saja yang dihapus?","acceptedAnswer":{"@type":"Answer","text":"Semuanya. Berkas yang diunduh dikodekan ulang dari piksel mentah, jadi koordinat GPS, tanggal, merek, model, dan nomor seri kamera Anda, perangkat lunak penyuntingan, bidang pembuat, serta blok data pabrikan semuanya tidak ada pada hasilnya. Panel di sebelah kanan mencantumkan apa yang ditemukan di berkas Anda sebelum dihapus."}},{"@type":"Question","name":"Mengapa deteksi wajah memerlukan unduhan?","acceptedAnswer":{"@type":"Answer","text":"Karena deteksinya berjalan di perangkat Anda dan bukan di server, maka perangkat Anda membutuhkan pendeteksinya. Ini unduhan sekali saja yang setelahnya tersimpan di singgahan peramban, dan sepenuhnya opsional: menggambar kotak secara manual dan menghapus metadata keduanya bekerja tanpa mengunduh apa pun."}},{"@type":"Question","name":"Apakah ia akan menemukan setiap wajah?","acceptedAnswer":{"@type":"Answer","text":"Tidak ada pendeteksi otomatis yang bisa. Ia andal pada wajah yang cukup besar dan kira-kira menghadap ke depan, dan kesulitan dengan wajah yang sangat kecil di tengah kerumunan, orang yang membelakangi kamera, dan buram gerak yang berat. Selalu periksa sendiri hasilnya dan tambahkan kotak secara manual di tempat yang terlewat — pemeriksaan itulah bagian yang penting."}},{"@type":"Question","name":"Apakah ini bekerja di ponsel saya?","acceptedAnswer":{"@type":"Answer","text":"Ya. Sensor manual dan penghapusan metadata cukup ringan untuk ponsel modern mana pun. Deteksi otomatis meminta unduhan sekali yang lebih besar, jadi pada koneksi berkuota Anda mungkin lebih suka melakukan bagian itu lewat Wi-Fi, atau melewatinya dan menggambar kotaknya sendiri."}}]}]</script>
+
+    <!-- Applies the saved theme before first paint. A separate file rather than
+         an inline block, which is what keeps script-src at a plain 'self'. -->
+    <script src="../assets/js/theme.js"></script>
+
+  </head>
+
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-veil-600 focus:px-4 focus:py-2 focus:text-white"
+      >Lompat ke alat</a
+    >
+
+    <header
+      class="sticky top-0 z-40 border-b border-ink-200/80 bg-ink-50/85 backdrop-blur dark:border-ink-800/80 dark:bg-ink-950/85"
+    >
+      <div class="mx-auto flex max-w-content items-center gap-3 px-4 py-2.5 sm:px-6">
+        <a href="../" class="flex min-w-0 items-center gap-2.5">
+          <span
+            class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-veil-600 text-white shadow-sm"
+            aria-hidden="true"
+          >
+            <!-- A head with a redaction bar across the eyes, matching the
+                 favicon and the social card. Filled rather than stroked, so
+                 it stays legible at this size; the bar overshoots the head
+                 because a bar that stops at the jaw reads as a mouth. -->
+            <svg viewBox="0 0 24 24" class="h-5 w-5" focusable="false">
+              <circle cx="12" cy="11.5" r="6.5" fill="currentColor" />
+              <rect x="2.5" y="9" width="19" height="3.6" rx="0.5" fill="#032a2a" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="block truncate text-sm font-bold leading-tight">Face Blur &amp; Redaction Studio</span>
+            <span class="hidden text-xs text-ink-500 dark:text-ink-400 sm:block">Buramkan wajah dan sensor dokumen tanpa mengunggah apa pun</span>
+          </span>
+        </a>
+
+        <div class="ms-auto flex items-center gap-1">
+          <nav class="hidden items-center gap-0.5 sm:flex" aria-label="Pilih bahasa">
+            <a href="../" hreflang="en" lang="en" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >EN<span class="sr-only"> — English</span></a>
+            <a href="../es/" hreflang="es" lang="es" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >ES<span class="sr-only"> — Español</span></a>
+            <a href="../pt/" hreflang="pt" lang="pt" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >PT<span class="sr-only"> — Português</span></a>
+            <a href="../fr/" hreflang="fr" lang="fr" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >FR<span class="sr-only"> — Français</span></a>
+            <a href="../hi/" hreflang="hi" lang="hi" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >HI<span class="sr-only"> — हिन्दी</span></a>
+            <a href="../id/" hreflang="id" lang="id" aria-current="page" class="rounded-lg px-2 py-1.5 text-xs font-semibold text-veil-700 dark:text-veil-300" >ID<span class="sr-only"> — Bahasa Indonesia</span></a>
+            <a href="../ar/" hreflang="ar" lang="ar" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >AR<span class="sr-only"> — العربية</span></a>
+          </nav>
+
+          <label class="sr-only" for="lang-select">Pilih bahasa</label>
+          <select id="lang-select" class="select max-w-[9rem] py-1.5 text-xs sm:hidden">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी</option>
+            <option value="id" selected>Bahasa Indonesia</option>
+            <option value="ar">العربية</option>
+          </select>
+
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Beralih antara terang dan gelap">
+            <svg
+              class="h-5 w-5 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" />
+            </svg>
+            <svg
+              class="hidden h-5 w-5 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-content px-4 pb-16 pt-6 sm:px-6">
+      <!-- Everything a first-time visitor needs and an editing user does not.
+           Hidden the moment an image is open, so the tool gets the window
+           rather than sitting below a permanent headline. The initial state is
+           what a crawler sees, so nothing here is lost to search. -->
+      <section id="intro">
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 id="content" class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Buramkan wajah dan sensor tangkapan layar, tanpa mengunggah apa pun</h1>
+        <p class="mx-auto mt-3 max-w-2xl text-pretty text-base text-ink-600 dark:text-ink-300">Temukan setiap wajah secara otomatis, tutup apa yang tidak seharusnya menjadi publik, dan hapus data lokasi yang diam-diam disematkan kamera Anda. Semuanya terjadi di dalam tab ini — gambar yang Anda coba lindungi tidak pernah dikirim ke mana pun.</p>
+        <p class="mt-3">
+          <span class="badge">Berfungsi offline</span>
+          <span class="badge">Tidak ada yang diunggah</span>
+          <span class="badge">Gratis, tanpa pendaftaran</span>
+        </p>
+      </div>
+
+      <!-- Drop target. Stays in the document once an image is loaded, shrunk
+           to a thin strip, so replacing the picture needs no mode change. -->
+      <div id="dropzone" class="dropzone mt-8">
+        <!-- One input, two labels. A second <input type="file"> would need its
+             own change handler, and the obvious shortcut for that is an inline
+             onchange attribute — which would force 'unsafe-inline' into
+             script-src for the whole site. `for=` costs nothing and keeps the
+             CSP at a plain 'self'. -->
+        <input id="file" type="file" accept="image/*" multiple class="sr-only" />
+        <div class="dropzone-full">
+          <p class="text-lg font-semibold">Jatuhkan foto atau tangkapan layar di sini</p>
+          <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">Anda juga bisa menempel dari papan klip dengan Ctrl+V, yang biasanya merupakan cara tercepat untuk menyensor tangkapan layar.</p>
+          <p class="mt-5">
+            <label for="file" class="btn-primary cursor-pointer">Pilih sebuah gambar</label>
+          </p>
+          <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">Berkas dibuka langsung di tab ini. Tanpa unggahan, tanpa server, tanpa akun.</p>
+        </div>
+        <div class="dropzone-compact flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm text-ink-600 dark:text-ink-300">Sedang mengerjakan sebuah gambar. Jatuhkan gambar lain untuk menggantinya.</span>
+          <label for="file" class="btn-secondary cursor-pointer">Ganti gambar</label>
+        </div>
+      </div>
+      </section>
+
+      <!-- The tool, revealed once a picture is loaded. -->
+      <div id="editor" hidden class="editor-shell">
+
+        <!-- Document bar. Everything that acts on the image as a whole rather
+             than on one region lives here, which is what keeps the palette
+             about redaction and nothing else. -->
+        <div class="tool-bar">
+          <div class="tool-file min-w-0 flex-1">
+            <p id="file-name" class="truncate text-sm font-semibold"></p>
+            <p id="file-meta" class="text-xs text-ink-500 dark:text-ink-400"></p>
+          </div>
+
+          <div class="tool-group">
+            <button id="undo" type="button" class="btn-icon-sm" aria-label="Desfazer" title="Desfazer" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h8a6 6 0 110 12H8" /></svg>
+            </button>
+            <button id="redo" type="button" class="btn-icon-sm" aria-label="Refazer" title="Refazer" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 9h-8a6 6 0 100 12h4" /></svg>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <button id="zoom-out" type="button" class="btn-icon-sm" aria-label="Perkecil" title="Perkecil">&minus;</button>
+            <span id="zoom-level" class="min-w-[3.25rem] text-center font-mono text-xs tabular-nums">100%</span>
+            <button id="zoom-in" type="button" class="btn-icon-sm" aria-label="Perbesar" title="Perbesar">+</button>
+            <button id="zoom-fit" type="button" class="btn-icon-sm w-auto px-2">Paskan</button>
+          </div>
+
+          <!-- The only route to the file picker while an image is open.
+               It used to live in the filmstrip, which appears at two
+               images, so a second image could never be added. -->
+          <button id="compare-toggle" type="button" class="btn-secondary whitespace-nowrap" aria-pressed="false">Bandingkan</button>
+          <label for="file" class="btn-secondary cursor-pointer whitespace-nowrap">Tambah gambar</label>
+          <button id="close-image" type="button" class="btn-secondary">Tutup gambar</button>
+        </div>
+
+        <!-- The images in the batch. Hidden while there is only one, because a
+             strip of one is a row of furniture that explains nothing. -->
+        <div id="filmstrip-wrap" hidden class="filmstrip-wrap">
+          <ul id="filmstrip" class="filmstrip" role="list" aria-label="Gambar"></ul>
+          <div class="flex shrink-0 items-center gap-2">
+            <button id="batch-detect" type="button" class="btn-ghost whitespace-nowrap text-xs">Deteksi wajah di semua</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <!-- Canvas. Owns the viewport and its own zoom, so the page itself
+               stops scrolling while an image is open. -->
+          <section class="stage-col" aria-label="Editor gambar">
+            <div id="stage" class="stage">
+              <div id="stage-inner" class="stage-inner">
+                <!-- Redacted pixels. Never receives pointer events. -->
+                <canvas id="preview" width="16" height="16"></canvas>
+                <!-- The untouched original, revealed by the wipe. A third
+                     canvas rather than a re-render, so dragging the divider
+                     costs nothing and the redacted pixels are never
+                     recomputed just to look at them. -->
+                <canvas id="compare" width="16" height="16" hidden></canvas>
+                <!-- Handles and outlines. Never exported, so a handle can never
+                     be baked into somebody's published file. -->
+                <canvas id="overlay" width="16" height="16" aria-label="Area tersensor. Seret untuk menggambar kotak; gunakan daftar area di bawah untuk memilih atau menghapus salah satunya." role="application"></canvas>
+              </div>
+
+              <!-- Download progress. Overlaid on the canvas rather than written
+                   into a status line, because 13.6 MiB arriving as one sentence
+                   whose number changes reads as a hung tab. -->
+              <div id="loader" hidden class="loader">
+                <div class="loader-card">
+                  <p id="loader-phase" class="text-sm font-semibold"></p>
+                  <div class="progress mt-3" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="loader-track">
+                    <div id="loader-bar" class="progress-bar"></div>
+                  </div>
+                  <p id="loader-detail" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                  <p id="loader-note" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+                  <button id="loader-cancel" type="button" class="btn-ghost mt-3 w-full text-xs">Batal</button>
+                </div>
+              </div>
+              <div id="compare-divider" hidden class="compare-divider">
+                <span class="compare-grip" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <p id="status" role="status" aria-live="polite" class="mt-2 text-sm"></p>
+            <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">Seret di atas gambar untuk menggambar kotak. Klik kotak untuk memilihnya, seret sudutnya untuk mengubah ukuran, tekan Delete untuk menghapusnya. Tombol panah menggeser pilihan sedikit demi sedikit.</p>
+          </section>
+
+          <!-- Tool palette -->
+          <aside class="palette">
+            <div class="tablist" role="tablist" aria-label="Area tersensor. Seret untuk menggambar kotak; gunakan daftar area di bawah untuk memilih atau menghapus salah satunya.">
+              <button class="tab" data-tab="draw" role="tab" aria-selected="true" type="button">Gambar</button>
+              <button class="tab" data-tab="style" role="tab" aria-selected="false" tabindex="-1" type="button">Gaya</button>
+              <button class="tab" data-tab="detect" role="tab" aria-selected="false" tabindex="-1" type="button">Deteksi</button>
+              <button class="tab" data-tab="meta" role="tab" aria-selected="false" tabindex="-1" type="button">Info</button>
+              <button class="tab" data-tab="save" role="tab" aria-selected="false" tabindex="-1" type="button">Simpan</button>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <!-- ----------------------------- Draw ---------------------------- -->
+            <div data-panel="draw" class="panel">
+              <div class="card">
+                <h2 class="text-sm font-bold">Bentuk</h2>
+                <div class="mt-3 grid grid-cols-3 gap-2">
+                  <button type="button" class="toggle px-2 text-xs" data-tool="rect" aria-pressed="true">Persegi</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="ellipse" aria-pressed="false">Oval</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="lasso" aria-pressed="false">Laso</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="polygon" aria-pressed="false">Poligon</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="brush" aria-pressed="false">Kuas</button>
+                </div>
+                <button id="whole-image" type="button" class="btn-secondary mt-2 w-full text-xs">Seluruh gambar</button>
+                <p id="tool-hint" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+
+                <div id="brush-row" class="mt-4" hidden>
+                  <label class="field-label" for="brush-size">
+                    Ukuran kuas
+                    <span id="brush-label" class="field-value"></span>
+                  </label>
+                  <input id="brush-size" class="range" type="range" min="4" max="120" step="1" />
+                </div>
+              </div>
+              <div class="card">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h2 class="text-sm font-bold">Area</h2>
+                  <span id="region-count" class="field-value"></span>
+                </div>
+                <p id="region-empty" class="mt-2 text-xs text-ink-500 dark:text-ink-400">Belum ada area. Seret di atas gambar untuk menggambar satu, atau deteksi wajah secara otomatis.</p>
+                <ul id="region-list" class="mt-3 grid gap-1.5" role="list"></ul>
+                <button id="duplicate" type="button" class="btn-ghost mt-2 w-full text-xs">Gandakan area</button>
+                <button id="snap-text" type="button" class="btn-ghost mt-1 w-full text-xs">Paskan ke teks di bawahnya</button>
+                <button id="keep-face" type="button" class="btn-secondary mt-2 w-full text-xs">Simpan / tutup</button>
+                <button id="select-all" type="button" class="btn-ghost mt-2 w-full text-xs">Pilih semua</button>
+              </div>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <div data-panel="style" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">Gaya sensor</h2>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <button type="button" class="toggle" data-style="bar" aria-pressed="false">Kotak hitam</button>
+                  <button type="button" class="toggle" data-style="blur" aria-pressed="false">Buram</button>
+                  <button type="button" class="toggle" data-style="pixelate" aria-pressed="false">Piksel</button>
+                  <button type="button" class="toggle" data-style="fill" aria-pressed="false">Blok warna</button>
+                </div>
+                <details class="why mt-2">
+                  <summary>Mengapa?</summary>
+                  <p>Kotak hitam dan blok warna menghapus piksel di bawahnya. Buram dan piksel hanya menutupinya — cukup untuk wajah di media sosial, tidak cukup untuk nomor rekening.</p>
+                </details>
+
+                <div id="preset-row" class="mt-4">
+                  <span class="field-label">Kekuatan buram</span>
+                  <div class="mt-1.5 grid grid-cols-3 gap-2">
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="light" aria-pressed="false">Ringan</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="strong" aria-pressed="false">Kuat</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="max" aria-pressed="false">Tak dikenali</button>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="strength">
+                    Kekuatan
+                    <span id="strength-label" class="field-value"></span>
+                  </label>
+                  <input id="strength" class="range" type="range" min="0" max="100" step="1" />
+                </div>
+
+                <div id="fill-colour-row" class="mt-4" hidden>
+                  <label class="field-label" for="fill-colour">Warna isian</label>
+                  <input id="fill-colour" type="color" class="colour-input mt-1" value="#000000" />
+                  <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">Warna apa pun menghancurkan piksel secara sama. Putih terbaca sebagai celah yang disengaja pada dokumen; hitam terbaca sebagai penyuntingan.</p>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="feather">
+                    Kelembutan tepi
+                    <span id="feather-label" class="field-value"></span>
+                  </label>
+                  <input id="feather" class="range" type="range" min="0" max="35" step="1" />
+                  <details class="why mt-2">
+                    <summary>Mengapa?</summary>
+                    <p>Pudaran hanya menyebar ke luar, sehingga kotak yang Anda gambar selalu tertutup penuh.</p>
+                  </details>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="pad">
+                    Lapisan
+                    <span id="pad-label" class="field-value"></span>
+                  </label>
+                  <input id="pad" class="range" type="range" min="0" max="60" step="1" />
+                  <details class="why mt-2">
+                    <summary>Mengapa?</summary>
+                    <p>Memperbesar setiap area. Terlalu kecil adalah arah yang berbahaya: karakter yang terpotong menyisakan goresan sebagian.</p>
+                  </details>
+                </div>
+
+                <label class="check mt-4 text-xs">
+                  <input id="invert" type="checkbox" />
+                  <span>Buramkan semua kecuali area</span>
+                </label>
+                <p id="invert-warn" hidden class="note mt-2">Terbalik: area adalah satu-satunya bagian yang terlihat. Area yang salah tempat kini justru menampakkan, bukan menutupi.</p>
+                <button id="apply-all" type="button" class="btn-secondary mt-3 w-full text-xs">Terapkan gaya ini ke semua area</button>
+                <button id="clear" type="button" class="btn-ghost mt-2 w-full">Hapus semua area</button>
+              </div>
+            </div>
+            <!-- ---------------------------- Detect --------------------------- -->
+            <div data-panel="detect" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">Temukan wajah secara otomatis</h2>
+                <details class="why mt-2">
+                  <summary>Mengapa?</summary>
+                  <p>Menjalankan pendeteksi wajah kecil di dalam tab ini. Opsional — Anda bisa menggambar kotak secara manual tanpa mengunduh apa pun.</p>
+                </details>
+                <button id="detect" type="button" class="btn-primary mt-3 w-full">Deteksi wajah</button>
+                <label class="check mt-2 text-xs">
+                  <input id="auto-blur" type="checkbox" />
+                  <span>Buramkan wajah otomatis saat saya membuka foto</span>
+                </label>
+                <div class="mt-4">
+                  <label class="field-label" for="threshold">
+                    Tingkat keyakinan
+                    <span id="threshold-label" class="field-value"></span>
+                  </label>
+                  <input id="threshold" class="range" type="range" min="20" max="95" step="1" />
+                  <details class="why mt-2">
+                    <summary>Mengapa?</summary>
+                    <p>Turunkan untuk menjangkau wajah kecil atau yang menoleh di tengah kerumunan. Naikkan jika pendeteksi mengotaki benda yang bukan orang.</p>
+                  </details>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Temukan teks dan pelat</h2>
+                <details class="why mt-2">
+                  <summary>Mengapa?</summary>
+                  <p>Mencari kelompok goresan yang rapat — baris cetak dan pelat nomor. Tidak membaca apa pun dan tidak mengunduh apa pun.</p>
+                </details>
+                <button id="find-text" type="button" class="btn-secondary mt-3 w-full">Sarankan area</button>
+                <div class="mt-4">
+                  <label class="field-label" for="find-sensitivity">
+                    Sensitivitas
+                    <span id="find-sensitivity-label" class="field-value"></span>
+                  </label>
+                  <input id="find-sensitivity" class="range" type="range" min="50" max="250" step="5" />
+                </div>
+                <p class="note mt-3">Ini adalah perkiraan, bukan pembacaan. Periksa semuanya sebelum menyimpan — alat ini tidak bisa membedakan nomor rekening dari judul.</p>
+              </div>
+            </div>
+
+            <!-- --------------------------- Metadata -------------------------- -->
+            <div data-panel="meta" class="panel" hidden>
+              <div id="metadata" class="card" data-severity="none">
+                <h2 class="metadata-head text-sm font-bold">Apa yang dibawa berkas ini</h2>
+                <p id="metadata-summary" class="mt-2 text-xs text-ink-600 dark:text-ink-300"></p>
+                <ul id="metadata-list" class="mt-2" role="list"></ul>
+                <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">Semua yang tercantum di sini dihapus dari berkas yang Anda unduh. Berkas asli di cakram Anda tidak tersentuh.</p>
+              </div>
+            </div>
+
+            <!-- ----------------------------- Save ---------------------------- -->
+            <div data-panel="save" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">Siapkan untuk</h2>
+                <select id="platform" class="select mt-2">
+                  <option value="">Pilih tujuan…</option>
+                </select>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Simpan hasilnya</h2>
+                <div class="mt-3">
+                  <label class="field-label" for="format">Format</label>
+                  <select id="format" class="select mt-1">
+                    <option value="png">PNG — tanpa kehilangan kualitas, terbaik untuk tangkapan layar</option>
+                    <option value="jpeg">JPEG — lebih kecil, terbaik untuk foto</option>
+                    <option value="webp">WebP — paling kecil</option>
+                  </select>
+                </div>
+                <p id="format-warning" hidden class="note mt-3">JPEG dan WebP mengompres ulang seluruh gambar, yang meninggalkan bayangan di sekitar tepi tajam. PNG adalah pilihan aman ketika sebuah bar harus bertahan.</p>
+                <div class="mt-3">
+                  <label class="field-label" for="resize">Perkecil saat menyimpan</label>
+                  <select id="resize" class="select mt-1">
+                    <option value="0">Ukuran penuh</option>
+                    <option value="2048">2048 px</option>
+                    <option value="1600">1600 px</option>
+                    <option value="1080">1080 px</option>
+                    <option value="720">720 px</option>
+                  </select>
+                  <details class="why mt-2">
+                    <summary>Mengapa?</summary>
+                    <p>Berkas lebih kecil membawa lebih sedikit sisa dari efek buram. Ini tidak memperbaiki redaksi yang lemah, tetapi membuang detail yang menjadi titik awal penyerang.</p>
+                  </details>
+                </div>
+                <div id="quality-row" class="mt-3" hidden>
+                  <label class="field-label" for="quality">
+                    Kualitas
+                    <span id="quality-label" class="field-value"></span>
+                  </label>
+                  <input id="quality" class="range" type="range" min="40" max="100" step="1" />
+                </div>
+                <details class="why mt-2">
+                  <summary>Mengapa?</summary>
+                  <p>Berkas yang disimpan dikodekan ulang dari piksel, sehingga data EXIF, GPS, dan semua bidang metadata lainnya hilang darinya.</p>
+                </details>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Periksa hasilnya</h2>
+                <details class="why mt-2">
+                  <summary>Mengapa?</summary>
+                  <p>Mengukur apa yang benar-benar tersisa di dalam setiap area pada gambar akhir, alih-alih memercayai bahwa operasinya berjalan.</p>
+                </details>
+                <button id="proof" type="button" class="btn-secondary mt-3 w-full">Verifikasi</button>
+                <button id="attack" type="button" class="btn-ghost mt-2 w-full text-xs">Lihat apa yang tersisa</button>
+                <ul id="proof-list" class="mt-3 grid gap-1.5" role="list"></ul>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Sebelum Anda memublikasikan</h2>
+                <p class="mt-2 text-xs text-ink-600 dark:text-ink-300">Wajah yang diburamkan di sebelah tanda nama tetap mengidentifikasi orangnya. Ini sembilan hal yang terlewat.</p>
+                <p id="list-faces" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <p id="list-meta" class="font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <ul id="checklist" class="mt-3 grid gap-1" role="list">
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Nomor rumah dan rambu jalan</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Pelat nomor</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Tanda nama, lanyard, dan seragam</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Logo sekolah dan foto kelas</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Layar, monitor, dan ponsel yang terlihat</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Barcode, kode QR, dan tiket</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Kartu, dokumen, dan nomor rekening</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Tato dan tanda khas</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Pantulan di jendela, cermin, dan kacamata</span></label></li>
+                </ul>
+              </div>
+
+              <div id="batch-card" hidden class="card">
+                <h2 class="text-sm font-bold">Gambar</h2>
+                <details class="why mt-2">
+                  <summary>Mengapa?</summary>
+                  <p>Setiap gambar menyimpan areanya sendiri. Deteksi dan kontrol gaya bekerja pada gambar yang sedang Anda lihat.</p>
+                </details>
+                <button id="batch-zip" type="button" class="btn-secondary mt-3 w-full">Unduh semua sebagai ZIP</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- What a lossy redaction leaves behind, shown rather than asserted. -->
+        <div id="attack-panel" hidden class="attack-panel">
+          <div class="attack-card">
+            <h2 class="text-sm font-bold">Apa yang tersisa dari redaksi ini</h2>
+            <canvas id="attack-canvas" class="attack-canvas mt-3"></canvas>
+            <p id="attack-note" class="mt-3 text-xs text-ink-600 dark:text-ink-300"></p>
+            <button id="attack-close" type="button" class="btn-secondary mt-3 w-full">Tutup</button>
+          </div>
+        </div>
+
+        <!-- Export, pinned. The lossy-region warning rides with it, so the one
+             caveat that matters can never be scrolled out of sight. -->
+        <div class="export-bar">
+          <p id="safety-note" hidden class="note m-0 flex-1"></p>
+          <button id="export" type="button" class="btn-primary shrink-0">Unduh gambar tersensor</button>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>Cara memakainya</h2>
+        <ol class="mt-3 grid gap-3" role="list">
+          <li class="card"><strong>1. Buka gambar Anda</strong><br />Jatuhkan di sini, pilih dari perangkat Anda, atau tempel tangkapan layar dengan Ctrl+V. Gambar dibaca langsung di tab ini.</li>
+          <li class="card"><strong>2. Tutup yang penting</strong><br />Tekan Deteksi wajah untuk menemukan orang secara otomatis, dan seret di atas gambar untuk menutup apa yang tidak mungkin diketahui pendeteksi — tanda pengenal, alamat, pelat nomor.</li>
+          <li class="card"><strong>3. Pilih gaya dengan jujur</strong><br />Buram terlihat lebih halus. Kotak hitam adalah satu-satunya pilihan yang benar-benar menghapus apa yang ada di bawahnya. Untuk dokumen, pilih kotak hitam.</li>
+          <li class="card"><strong>4. Unduh</strong><br />Berkas dibangun ulang dari piksel, jadi sensornya menyatu dan metadatanya hilang. Berkas asli Anda tidak pernah diubah.</li>
+        </ol>
+
+        <h2>Gaya mana yang benar-benar memusnahkan datanya</h2>
+        <p class="mt-3">Keempat pilihan ini bukan empat rasa dari hal yang sama. Dua menghapus piksel di bawahnya dan dua hanya menyembunyikannya, dan perbedaan itulah yang menentukan apakah berkas Anda aman dipublikasikan.</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-start text-sm">
+            <caption class="sr-only">Perbandingan gaya sensor berdasarkan apakah bisa dikembalikan</caption>
+            <thead>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">Gaya</th>
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">Bisa dikembalikan?</th>
+                <th scope="col" class="py-2 text-start font-semibold">Mengapa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Kotak hitam</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">Tidak — datanya hilang</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Setiap piksel di area itu diganti dengan satu nilai tetap. Nilai aslinya tidak diredam atau disebar — ia sekadar tidak lagi ada di dalam berkas.</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Blok warna</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">Tidak — datanya hilang</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Identik dengan kotak hitam, dalam warna pilihan Anda. Nilai di bawahnya ditimpa, bukan dicampur.</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Piksel</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">Sebagian — data masih tersisa</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Setiap blok menjadi rata-ratanya sendiri. Detail di dalam satu blok musnah, tetapi kisi rata-rata itu tetap merupakan gambar beresolusi sangat rendah dari apa yang ada di sana — dan persis begitulah teks terpikselasi berulang kali berhasil dibaca kembali.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Buram</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">Sebagian — data masih tersisa</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Memburamkan adalah sebuah konvolusi, dan konvolusi pada prinsipnya bisa dibalik. Buram yang kuat membuat hal itu tidak praktis, bukan mustahil, dan itulah sebabnya alat ini menyesuaikan radius dengan ukuran area.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Mengapa ini berjalan di peramban Anda</h2>
+        <p class="mt-3">Ada masalah yang kentara pada alat sensor daring: untuk memakainya, Anda harus mengunggah justru gambar yang ingin Anda rahasiakan. Berkas itu akan menetap di server seseorang, melewati log seseorang, dan dicadangkan di suatu tempat yang tidak bisa Anda lihat.</p>
+        <p class="mt-3">Alat ini tidak punya server untuk dikirimi apa pun. Halamannya statis, pendeteksi wajahnya adalah berkas yang diunduh dan dijalankan peramban Anda secara lokal, dan setiap piksel tetap berada di tab ini. Muat halamannya sekali lalu matikan koneksi Anda sepenuhnya — alat ini akan tetap bekerja.</p>
+      </section>
+
+      <!-- Internal links: the four landing-page families -->
+      <section class="mx-auto mt-16 max-w-5xl">
+        <h2 class="text-xl font-bold">Semua alat</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./buramkan-wajah/">Buramkan wajah</a>
+          <a class="badge" href="./piksel-wajah/">Pikselasi wajah</a>
+          <a class="badge" href="./sensor-kotak-hitam/">Sensor kotak hitam</a>
+          <a class="badge" href="./sensor-tangkapan-layar/">Sensor tangkapan layar</a>
+          <a class="badge" href="./hapus-data-exif-gps/">Hapus EXIF dan GPS</a>
+          <a class="badge" href="./buramkan-plat-nomor/">Buramkan pelat nomor</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">Memburamkan wajah pada jenis foto tertentu</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./buramkan-wajah-foto-grup/">Foto grup</a>
+          <a class="badge" href="./buramkan-wajah-foto-kelas/">Foto kelas</a>
+          <a class="badge" href="./buramkan-wajah-kerumunan/">Kerumunan</a>
+          <a class="badge" href="./buramkan-wajah-demonstrasi/">Foto unjuk rasa</a>
+          <a class="badge" href="./buramkan-wajah-anak/">Wajah seorang anak</a>
+          <a class="badge" href="./buramkan-wajah-foto-pernikahan/">Foto pernikahan</a>
+          <a class="badge" href="./buramkan-orang-foto-liburan/">Foto liburan</a>
+          <a class="badge" href="./buramkan-wajah-rekaman-cctv/">Tangkapan layar CCTV</a>
+          <a class="badge" href="./buramkan-wajah-foto-jalanan/">Fotografi jalanan</a>
+          <a class="badge" href="./buramkan-wajah-foto-pesta/">Foto pesta</a>
+          <a class="badge" href="./buramkan-wajah-foto-tim/">Foto tim</a>
+          <a class="badge" href="./buramkan-wajah-karyawisata/">Foto karyawisata</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">Menyensor jenis dokumen tertentu</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./sensor-rekening-koran/">Rekening koran</a>
+          <a class="badge" href="./sensor-pindaian-paspor/">Pindaian paspor</a>
+          <a class="badge" href="./sensor-sim/">SIM</a>
+          <a class="badge" href="./sensor-ktp/">Kartu identitas</a>
+          <a class="badge" href="./sensor-rekam-medis/">Rekam medis</a>
+          <a class="badge" href="./sensor-faktur/">Faktur</a>
+          <a class="badge" href="./sensor-slip-gaji/">Slip gaji</a>
+          <a class="badge" href="./sensor-tagihan-listrik/">Tagihan utilitas</a>
+          <a class="badge" href="./sensor-perjanjian-sewa/">Perjanjian sewa</a>
+          <a class="badge" href="./sensor-spt-pajak/">SPT pajak</a>
+          <a class="badge" href="./sensor-cv/">Resume atau CV</a>
+          <a class="badge" href="./sensor-dokumen-asuransi/">Dokumen asuransi</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">Menyiapkan gambar untuk platform tertentu</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./buramkan-wajah-untuk-instagram/">Instagram</a>
+          <a class="badge" href="./buramkan-wajah-untuk-facebook/">Facebook</a>
+          <a class="badge" href="./buramkan-wajah-untuk-x-twitter/">X (Twitter)</a>
+          <a class="badge" href="./buramkan-wajah-untuk-linkedin/">LinkedIn</a>
+          <a class="badge" href="./buramkan-wajah-thumbnail-youtube/">Gambar mini YouTube</a>
+          <a class="badge" href="./buramkan-wajah-untuk-tiktok/">TikTok</a>
+          <a class="badge" href="./buramkan-wajah-untuk-reddit/">Reddit</a>
+          <a class="badge" href="./buramkan-wajah-untuk-whatsapp/">WhatsApp</a>
+        </ul>
+      </section>
+
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>Pertanyaan yang sering diajukan</h2>
+        <div class="mt-3 space-y-2">
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Apakah foto saya diunggah ke suatu tempat?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Tidak. Halaman ini adalah berkas statis tanpa backend yang bisa menerima unggahan. Gambar Anda dibuka oleh peramban, disunting di memori, dan disimpan kembali ke perangkat Anda. Anda bisa membuktikannya dengan memuat halaman, memutus sambungan internet, lalu memakai alat ini seperti biasa.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Bisakah wajah yang diburamkan atau dipikselasi dipulihkan?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Kadang bisa — dan itulah sebabnya alat ini mengatakannya terang-terangan. Memburamkan adalah operasi matematis yang pada prinsipnya bisa dibalik, dan area terpikselasi tetap merupakan gambar beresolusi rendah dari apa pun yang ada di bawahnya. Untuk apa pun yang benar-benar tidak boleh bisa dipulihkan, seperti nomor rekening atau wajah dalam konteks sensitif, gunakan kotak hitam, yang mengganti pikselnya sepenuhnya.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Metadata apa saja yang dihapus?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Semuanya. Berkas yang diunduh dikodekan ulang dari piksel mentah, jadi koordinat GPS, tanggal, merek, model, dan nomor seri kamera Anda, perangkat lunak penyuntingan, bidang pembuat, serta blok data pabrikan semuanya tidak ada pada hasilnya. Panel di sebelah kanan mencantumkan apa yang ditemukan di berkas Anda sebelum dihapus.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Mengapa deteksi wajah memerlukan unduhan?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Karena deteksinya berjalan di perangkat Anda dan bukan di server, maka perangkat Anda membutuhkan pendeteksinya. Ini unduhan sekali saja yang setelahnya tersimpan di singgahan peramban, dan sepenuhnya opsional: menggambar kotak secara manual dan menghapus metadata keduanya bekerja tanpa mengunduh apa pun.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Apakah ia akan menemukan setiap wajah?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Tidak ada pendeteksi otomatis yang bisa. Ia andal pada wajah yang cukup besar dan kira-kira menghadap ke depan, dan kesulitan dengan wajah yang sangat kecil di tengah kerumunan, orang yang membelakangi kamera, dan buram gerak yang berat. Selalu periksa sendiri hasilnya dan tambahkan kotak secara manual di tempat yang terlewat — pemeriksaan itulah bagian yang penting.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Apakah ini bekerja di ponsel saya?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Ya. Sensor manual dan penghapusan metadata cukup ringan untuk ponsel modern mana pun. Deteksi otomatis meminta unduhan sekali yang lebih besar, jadi pada koneksi berkuota Anda mungkin lebih suka melakukan bagian itu lewat Wi-Fi, atau melewatinya dan menggambar kotaknya sendiri.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900">
+      <div class="mx-auto max-w-content px-4 py-10 sm:px-6">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="text-sm font-bold">Face Blur &amp; Redaction Studio</p>
+            <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">Gambar Anda tidak pernah diunggah. Situs ini tidak punya sistem akun maupun penyimpanan gambar.</p>
+            <p class="mt-3 flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400">
+              <span data-storage-state>Pengaturan disimpan di perangkat ini</span>
+            </p>
+            <button type="button" class="btn-ghost mt-2 px-2 py-1 text-xs" data-reset-storage>Hapus pengaturan tersimpan</button>
+          </div>
+          <nav aria-labelledby="foot-tools">
+            <p class="text-sm font-bold" id="foot-tools">Alat</p>
+            <ul class="mt-2 space-y-1.5 text-sm" role="list">
+              <li><a class="link" href="./buramkan-wajah/">Buramkan wajah</a></li>
+              <li><a class="link" href="./piksel-wajah/">Pikselasi wajah</a></li>
+              <li><a class="link" href="./sensor-kotak-hitam/">Sensor kotak hitam</a></li>
+              <li><a class="link" href="./sensor-tangkapan-layar/">Sensor tangkapan layar</a></li>
+              <li><a class="link" href="./hapus-data-exif-gps/">Hapus EXIF dan GPS</a></li>
+              <li><a class="link" href="./buramkan-plat-nomor/">Buramkan pelat nomor</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="foot-langs">
+            <p class="text-sm font-bold" id="foot-langs">Bahasa</p>
+            <ul class="mt-2 grid grid-cols-2 gap-1.5 text-sm" role="list">
+              <li><a class="link" href="../" hreflang="en" lang="en" >English</a></li>
+              <li><a class="link" href="../es/" hreflang="es" lang="es" >Español</a></li>
+              <li><a class="link" href="../pt/" hreflang="pt" lang="pt" >Português</a></li>
+              <li><a class="link" href="../fr/" hreflang="fr" lang="fr" >Français</a></li>
+              <li><a class="link" href="../hi/" hreflang="hi" lang="hi" >हिन्दी</a></li>
+              <li><a class="font-semibold" href="../id/" hreflang="id" lang="id" aria-current="page" >Bahasa Indonesia</a></li>
+              <li><a class="link" href="../ar/" hreflang="ar" lang="ar" >العربية</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="foot-legal">
+            <p class="text-sm font-bold" id="foot-legal">Tentang dan ketentuan hukum</p>
+            <ul class="mt-2 space-y-1.5 text-sm" role="list">
+              <li><a class="link" href="./privacy/">Privasi</a></li>
+              <li><a class="link" href="./terms/">Ketentuan</a></li>
+              <li><a class="link" href="./about/">Tentang</a></li>
+              <li><a class="link" href="./contact/">Kontak</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="mt-8 border-t border-ink-200 pt-6 dark:border-ink-800">
+          <p class="text-xs text-ink-500 dark:text-ink-400">Disediakan apa adanya, tanpa jaminan. Periksa sendiri setiap sensor sebelum menerbitkan — Anda bertanggung jawab atas apa yang Anda bagikan.</p>
+          <!-- Rendered with the build year, then re-rendered by chrome.js with
+               the browser's current year, so a page cached across New Year's
+               Eve never shows a stale copyright. -->
+          <p class="mt-2 text-xs text-ink-500 dark:text-ink-400" data-copyright>© 2026 Face Blur &amp; Redaction Studio</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="application/json" id="i18n-dict">{"app.name":"Face Blur & Redaction Studio","app.shortName":"Face Blur","app.tagline":"Buramkan wajah dan sensor dokumen tanpa mengunggah apa pun","app.badgeOffline":"Berfungsi offline","app.badgeNoUpload":"Tidak ada yang diunggah","app.badgeFree":"Gratis, tanpa pendaftaran","app.canvasHint":"Seret di atas gambar untuk menggambar kotak. Klik kotak untuk memilihnya, seret sudutnya untuk mengubah ukuran, tekan Delete untuk menghapusnya. Tombol panah menggeser pilihan sedikit demi sedikit.","a11y.skip":"Lompat ke alat","a11y.canvas":"Editor gambar","a11y.overlay":"Area tersensor. Seret untuk menggambar kotak; gunakan daftar area di bawah untuk memilih atau menghapus salah satunya.","a11y.removeRegion":"Hapus area {n}","a11y.langPicker":"Pilih bahasa","a11y.theme":"Beralih antara terang dan gelap","a11y.breadcrumb":"Remah navigasi","common.faq":"Pertanyaan yang sering diajukan","common.reset":"Hapus pengaturan tersimpan","common.saved":"Pengaturan disimpan di perangkat ini","common.notSaved":"Pengaturan tidak akan bertahan di peramban ini","pick.heading":"Jatuhkan foto atau tangkapan layar di sini","pick.hint":"Anda juga bisa menempel dari papan klip dengan Ctrl+V, yang biasanya merupakan cara tercepat untuk menyensor tangkapan layar.","pick.button":"Pilih sebuah gambar","pick.privacy":"Berkas dibuka langsung di tab ini. Tanpa unggahan, tanpa server, tanpa akun.","pick.replaceHint":"Sedang mengerjakan sebuah gambar. Jatuhkan gambar lain untuk menggantinya.","pick.replaceButton":"Ganti gambar","det.heading":"Temukan wajah secara otomatis","det.explain":"Menjalankan pendeteksi wajah kecil di dalam tab ini. Opsional — Anda bisa menggambar kotak secara manual tanpa mengunduh apa pun.","det.button":"Deteksi wajah","det.threshold":"Tingkat keyakinan","det.thresholdLabel":"{value}","det.thresholdHint":"Turunkan untuk menjangkau wajah kecil atau yang menoleh di tengah kerumunan. Naikkan jika pendeteksi mengotaki benda yang bukan orang.","det.consent":"Deteksi wajah memerlukan unduhan sekali sebesar sekitar {size}, yang setelahnya disimpan di perangkat ini. Tidak ada yang diunggah. Lanjutkan?","det.loading":"Memulai pendeteksi wajah…","det.downloading":"Mengunduh pendeteksi… {percent}%","det.found":{"other":"Ditemukan {count} wajah."},"det.none":"Tidak ada wajah yang ditemukan. Coba turunkan tingkat keyakinan, atau gambar kotak secara manual.","redact.heading":"Gaya sensor","redact.style.bar":"Kotak hitam","redact.style.blur":"Buram","redact.style.pixelate":"Piksel","redact.style.fill":"Blok warna","redact.safetyExplain":"Kotak hitam dan blok warna menghapus piksel di bawahnya. Buram dan piksel hanya menutupinya — cukup untuk wajah di media sosial, tidak cukup untuk nomor rekening.","redact.strength":"Kekuatan","redact.clearAll":"Hapus semua area","redact.blocksLabel":"{count} blok","redact.radiusLabel":"radius {px} px","redact.noStrength":"Tidak dapat diatur","out.heading":"Simpan hasilnya","out.format":"Format","out.formatPng":"PNG — tanpa kehilangan kualitas, terbaik untuk tangkapan layar","out.formatJpeg":"JPEG — lebih kecil, terbaik untuk foto","out.formatWebp":"WebP — paling kecil","out.quality":"Kualitas","out.button":"Unduh gambar tersensor","out.note":"Berkas yang disimpan dikodekan ulang dari piksel, sehingga data EXIF, GPS, dan semua bidang metadata lainnya hilang darinya.","out.loaded":"{name} dimuat — {dims}, {size}.","out.rendering":"Memproses pada resolusi penuh…","out.saved":"Tersimpan. {size}.","out.regionsHeading":"Area","out.regionsEmpty":"Belum ada area. Seret di atas gambar untuk menggambar satu, atau deteksi wajah secara otomatis.","out.regionCount":{"other":"{count} area"},"out.regionFace":"Wajah {n} — {style}","out.regionManual":"Area {n} — {style}","exif.heading":"Apa yang dibawa berkas ini","exif.strippedNote":"Semua yang tercantum di sini dihapus dari berkas yang Anda unduh. Berkas asli di cakram Anda tidak tersentuh.","exif.none":"Tidak ditemukan metadata kamera, lokasi, atau identitas dalam berkas ini.","exif.found":{"other":"Ditemukan {count} butir metadata dalam berkas ini."},"exif.viewOnMap":"Lihat titik ini di peta","exif.gps":"Koordinat GPS","exif.altitude":"Ketinggian","exif.taken":"Tanggal pengambilan","exif.camera":"Kamera","exif.serial":"Nomor seri kamera","exif.owner":"Pemilik atau pembuat","exif.software":"Perangkat lunak","exif.uniqueId":"ID gambar","exif.makerNote":"Blok data pabrikan","exif.xmp":"Metadata XMP","exif.textChunks":"Blok teks tertanam","err.notAnImage":"Berkas itu bukan gambar yang bisa dibuka peramban ini.","err.decodeFailed":"Tidak bisa membuka gambar itu: {message}","err.detectFailed":"Deteksi wajah gagal: {message}","err.exportFailed":"Tidak bisa menyimpan gambar: {message}","err.ineffective":{"other":"{count} area tidak mengubah satu piksel pun, jadi berkas tidak disimpan. Pindahkan atau ubah ukurannya lalu coba lagi."},"warn.allIrreversible":"Setiap area pada gambar ini menghapus piksel di bawahnya. Hasilnya tidak dapat dikembalikan.","warn.someLossy":{"other":"{count} area memakai buram atau piksel, yang menutupi alih-alih menghapus. Gunakan kotak hitam untuk apa pun yang tidak boleh bisa dipulihkan."},"warn.noRegions":"Belum ada area yang digambar, jadi tidak ada yang akan tertutup. Metadata tetap akan dihapus. Tetap simpan?","foot.copyright":"© {year} {name}","foot.tools":"Alat","foot.languages":"Bahasa","foot.legalHeading":"Tentang dan ketentuan hukum","foot.privacy":"Gambar Anda tidak pernah diunggah. Situs ini tidak punya sistem akun maupun penyimpanan gambar.","foot.disclaimer":"Disediakan apa adanya, tanpa jaminan. Periksa sendiri setiap sensor sebelum menerbitkan — Anda bertanggung jawab atas apa yang Anda bagikan.","det.phaseFetch":"Mengunduh detektor","det.phasePrepare":"Menyiapkan detektor","det.phaseRun":"Mencari wajah","det.phaseNote":"Bagian ini memakan waktu beberapa detik dan tidak mengunduh apa pun lagi.","det.bytes":"{done} dari {total}","det.cancel":"Batal","det.cancelled":"Unduhan dibatalkan. Tidak ada yang disimpan.","det.ready":"Detektor sudah ada di perangkat ini — tidak ada yang perlu diunduh.","redact.feather":"Kelembutan tepi","redact.featherLabel":"{px} px","redact.featherHint":"Pudaran hanya menyebar ke luar, sehingga kotak yang Anda gambar selalu tertutup penuh.","redact.pad":"Lapisan","redact.padLabel":"{percent}%","redact.padHint":"Memperbesar setiap area. Terlalu kecil adalah arah yang berbahaya: karakter yang terpotong menyisakan goresan sebagian.","redact.applyToAll":"Terapkan gaya ini ke semua area","find.heading":"Temukan teks dan pelat","find.explain":"Mencari kelompok goresan yang rapat — baris cetak dan pelat nomor. Tidak membaca apa pun dan tidak mengunduh apa pun.","find.button":"Sarankan area","find.sensitivity":"Sensitivitas","find.none":"Tidak ditemukan sesuatu yang menyerupai teks. Naikkan sensitivitas, atau gambar kotak secara manual.","find.review":"Ini adalah perkiraan, bukan pembacaan. Periksa semuanya sebelum menyimpan — alat ini tidak bisa membedakan nomor rekening dari judul.","proof.heading":"Periksa hasilnya","proof.explain":"Mengukur apa yang benar-benar tersisa di dalam setiap area pada gambar akhir, alih-alih memercayai bahwa operasinya berjalan.","proof.button":"Verifikasi","proof.solid":"Area {n}: satu warna solid, sepenuhnya buram. Tidak ada yang bisa dipulihkan.","proof.lossy":"Area {n}: tersisa {colours} warna. Ini menyamarkan, bukan menghapus.","proof.translucent":"Area {n} TIDAK sepenuhnya buram. Jangan publikasikan ini — menaikkan eksposur akan memunculkannya kembali.","proof.allSolid":"Setiap area berisi satu warna solid. Tidak ada yang tersisa dari bawahnya.","batch.heading":"Gambar","batch.add":"Tambah gambar","batch.hint":"Setiap gambar menyimpan areanya sendiri. Deteksi dan kontrol gaya bekerja pada gambar yang sedang Anda lihat.","batch.detectAll":"Deteksi wajah di semua","batch.downloadAll":"Unduh semua sebagai ZIP","batch.working":"Gambar {done} dari {total}…","batch.zipped":"{count} gambar disimpan, {size}.","batch.remove":"Hapus gambar {n}","batch.skipped":"{count} tidak memiliki area dan disimpan hanya dengan metadata dihapus.","out.lossyFormat":"JPEG dan WebP mengompres ulang seluruh gambar, yang meninggalkan bayangan di sekitar tepi tajam. PNG adalah pilihan aman ketika sebuah bar harus bertahan.","out.selected":"{count} dipilih","redact.fillColour":"Warna isian","redact.fillHint":"Warna apa pun menghancurkan piksel secara sama. Putih terbaca sebagai celah yang disengaja pada dokumen; hitam terbaca sebagai penyuntingan.","shape.heading":"Bentuk","shape.rect":"Persegi","shape.ellipse":"Oval","shape.lasso":"Laso","shape.polygon":"Poligon","shape.brush":"Kuas","shape.brushSize":"Ukuran kuas","shape.brushLabel":"{px} px","shape.hintRect":"Seret untuk menggambar kotak.","shape.hintLasso":"Gambar mengelilingi apa pun yang ingin Anda tutupi, lalu lepaskan. Bentuknya menutup sendiri.","shape.hintPolygon":"Klik setiap sudut. Klik titik pertama lagi, atau tekan Enter, untuk menutupnya.","shape.hintBrush":"Lukis di atas apa pun — tato, logo, pantulan. Bekerja pada bentuk apa pun.","shape.cancel":"Tekan Escape untuk membuang bentuk yang sedang digambar.","common.why":"Mengapa?","compare.on":"Membandingkan — seret untuk menggeser. Kiri hasil redaksi, kanan gambar asli.","compare.hint":"Pengeditan dijeda saat membandingkan, sehingga menyeret memindahkan pembatas alih-alih menggambar.","shape.whole":"Seluruh gambar","keep.button":"Simpan / tutup","keep.kept":"{count} wajah sengaja dibiarkan terlihat.","keep.covered":"{count} wajah akan ditutup kembali.","keep.badge":"disimpan","cover.ok":"Semua {found} wajah yang terdeteksi tertutup.","cover.missing":"{found} wajah ditemukan, {covered} tertutup, {kept} sengaja disimpan — {missing} TIDAK tertutup.","cover.confirm":"Tetap simpan?","preset.heading":"Kekuatan buram","preset.light":"Ringan","preset.strong":"Kuat","preset.max":"Tak dikenali","auto.blur":"Buramkan wajah otomatis saat saya membuka foto","invert.label":"Buramkan semua kecuali area","invert.warn":"Terbalik: area adalah satu-satunya bagian yang terlihat. Area yang salah tempat kini justru menampakkan, bukan menutupi.","out.resize":"Perkecil saat menyimpan","out.resizeFull":"Ukuran penuh","out.resizeHint":"Berkas lebih kecil membawa lebih sedikit sisa dari efek buram. Ini tidak memperbaiki redaksi yang lemah, tetapi membuang detail yang menjadi titik awal penyerang.","snap.none":"Tidak ada teks di bawah area itu.","snap.done":"Dipaskan ke teks di bawahnya.","plat.heading":"Siapkan untuk","plat.none":"Pilih tujuan…","plat.applied":"Disetel ke {format} pada {size}px untuk {name}.","plat.fullSize":"Disetel ke {format} ukuran penuh untuk {name}.","list.heading":"Sebelum Anda memublikasikan","list.intro":"Wajah yang diburamkan di sebelah tanda nama tetap mengidentifikasi orangnya. Ini sembilan hal yang terlewat.","list.i1":"Nomor rumah dan rambu jalan","list.i2":"Pelat nomor","list.i3":"Tanda nama, lanyard, dan seragam","list.i4":"Logo sekolah dan foto kelas","list.i5":"Layar, monitor, dan ponsel yang terlihat","list.i6":"Barcode, kode QR, dan tiket","list.i7":"Kartu, dokumen, dan nomor rekening","list.i8":"Tato dan tanda khas","list.i9":"Pantulan di jendela, cermin, dan kacamata","list.faces":"{found} wajah terdeteksi · {covered} tertutup · {kept} disimpan","list.meta":"{count} item metadata akan dihapus","attack.button":"Lihat apa yang tersisa","attack.heading":"Apa yang tersisa dari redaksi ini","attack.pixelate":"Mosaik adalah foto yang diperkecil. Inilah foto itu, diperbesar — tidak ada yang diekstrak, memang masih ada.","attack.blur":"Buram meredam detail, bukan menghapusnya. Ini area yang sama dengan kontras direntangkan — pemulihan termurah yang ada.","attack.none":"Pilih dulu area yang diburamkan atau dipikselasi. Bar hitam tidak menyisakan apa pun.","attack.close":"Tutup"}</script>
+    <script type="module" src="../assets/js/app.js"></script>
+  </body>
+</html>

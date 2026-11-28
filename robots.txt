@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Dictionaries hold no crawlable content; the pages already carry the text.
+Disallow: /assets/i18n/
+
+Sitemap: https://face-blur-redaction-studio.pages.dev/sitemap.xml

@@ -1,0 +1,37 @@
+{
+  "name": "Face Blur & Redaction Studio",
+  "short_name": "Face Blur",
+  "description": "Free online face blur and redaction tool. Detect faces automatically, black-bar sensitive text, and strip EXIF and GPS data. Your photo never leaves your device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0c867e",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/assets/icon/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "photo",
+    "security",
+    "utilities"
+  ]
+}

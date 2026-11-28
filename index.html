@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="scroll-pt-20">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Blur Faces &amp; Redact Screenshots Online — Nothing Leaves Your Browser</title>
+    <meta name="description" content="Free online face blur and redaction tool. Detect faces automatically, black-bar sensitive text, and strip EXIF and GPS data. Your photo never leaves your device." />
+    <meta name="keywords" content="blur faces, redact screenshot, face blur online, remove exif, remove gps from photo, pixelate face, black bar redaction, anonymise photo" />
+    <link rel="canonical" href="https://face-blur-redaction-studio.pages.dev/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c867e" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Face Blur &amp; Redaction Studio" />
+    <meta property="og:title" content="Blur faces and redact screenshots — without uploading anything" />
+    <meta property="og:description" content="Automatic face detection, black-bar redaction and EXIF/GPS removal, all inside your browser. The photo you are protecting never gets uploaded." />
+    <meta property="og:url" content="https://face-blur-redaction-studio.pages.dev/" />
+    <meta property="og:image" content="https://face-blur-redaction-studio.pages.dev/assets/og/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Blur faces and redact screenshots — without uploading anything" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Blur faces and redact screenshots — without uploading anything" />
+    <meta name="twitter:description" content="Automatic face detection, black-bar redaction and EXIF/GPS removal, all inside your browser. The photo you are protecting never gets uploaded." />
+    <meta name="twitter:image" content="https://face-blur-redaction-studio.pages.dev/assets/og/cover.png" />
+
+    <link rel="alternate" hreflang="en" href="https://face-blur-redaction-studio.pages.dev/" />
+    <link rel="alternate" hreflang="es" href="https://face-blur-redaction-studio.pages.dev/es/" />
+    <link rel="alternate" hreflang="pt" href="https://face-blur-redaction-studio.pages.dev/pt/" />
+    <link rel="alternate" hreflang="fr" href="https://face-blur-redaction-studio.pages.dev/fr/" />
+    <link rel="alternate" hreflang="hi" href="https://face-blur-redaction-studio.pages.dev/hi/" />
+    <link rel="alternate" hreflang="id" href="https://face-blur-redaction-studio.pages.dev/id/" />
+    <link rel="alternate" hreflang="ar" href="https://face-blur-redaction-studio.pages.dev/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://face-blur-redaction-studio.pages.dev/" />
+
+    <link rel="icon" href="./assets/icon/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon/apple-touch-icon.png" />
+    <link rel="manifest" href="./assets/site.webmanifest" />
+
+    <link rel="stylesheet" href="./assets/css/app.css?v=9e583f10" />
+
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Face Blur & Redaction Studio","alternateName":"Blur Faces & Redact Screenshots Online — Nothing Leaves Your Browser","url":"https://face-blur-redaction-studio.pages.dev/","description":"Free online face blur and redaction tool. Detect faces automatically, black-bar sensitive text, and strip EXIF and GPS data. Your photo never leaves your device.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any browser","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"isFamilyFriendly":true,"image":"https://face-blur-redaction-studio.pages.dev/assets/og/cover.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Automatic face detection","Manual redaction boxes","EXIF and GPS removal","Runs entirely offline"],"permissions":"none","storageRequirements":"Local browser storage only"},{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does my photo get uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The page is static files with no backend to receive an upload. Your image is opened by the browser, edited in memory, and saved back to your device. You can confirm this by loading the page, disconnecting from the internet, and using the tool normally."}},{"@type":"Question","name":"Can a blurred or pixelated face be recovered?","acceptedAnswer":{"@type":"Answer","text":"Sometimes, yes — which is why this tool says so plainly. Blurring is a mathematical operation that can in principle be inverted, and a pixelated region is still a low-resolution image of whatever was underneath. For anything that genuinely must not be recoverable, such as an account number or a face in a sensitive context, use the black bar, which replaces the pixels entirely."}},{"@type":"Question","name":"What metadata does it remove?","acceptedAnswer":{"@type":"Answer","text":"All of it. The downloaded file is re-encoded from raw pixels, so GPS coordinates, the date, your camera's make, model and serial number, editing software, author fields and manufacturer data blocks are all absent from the result. The panel on the right lists what was found in your file before it is removed."}},{"@type":"Question","name":"Why does face detection need a download?","acceptedAnswer":{"@type":"Answer","text":"Because the detection runs on your device rather than on a server, your device needs the detector. It is a one-time download, kept in your browser's cache afterwards, and it is entirely optional — drawing boxes by hand and stripping metadata both work without downloading anything."}},{"@type":"Question","name":"Will it find every face?","acceptedAnswer":{"@type":"Answer","text":"No automatic detector does. It is reliable on faces that are reasonably large and facing roughly forward, and it struggles with very small faces in a crowd, people turned away, and heavy motion blur. Always look over the result yourself and add boxes by hand where it missed something — the review is the part that matters."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Manual redaction and metadata removal are lightweight enough for any modern phone. Automatic detection asks for a larger one-time download, so on a metered connection you may prefer to do that part on Wi-Fi, or skip it and draw the boxes yourself."}}]}]</script>
+
+    <!-- Applies the saved theme before first paint. A separate file rather than
+         an inline block, which is what keeps script-src at a plain 'self'. -->
+    <script src="./assets/js/theme.js"></script>
+
+  </head>
+
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-veil-600 focus:px-4 focus:py-2 focus:text-white"
+      >Skip to the tool</a
+    >
+
+    <header
+      class="sticky top-0 z-40 border-b border-ink-200/80 bg-ink-50/85 backdrop-blur dark:border-ink-800/80 dark:bg-ink-950/85"
+    >
+      <div class="mx-auto flex max-w-content items-center gap-3 px-4 py-2.5 sm:px-6">
+        <a href="./" class="flex min-w-0 items-center gap-2.5">
+          <span
+            class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-veil-600 text-white shadow-sm"
+            aria-hidden="true"
+          >
+            <!-- A head with a redaction bar across the eyes, matching the
+                 favicon and the social card. Filled rather than stroked, so
+                 it stays legible at this size; the bar overshoots the head
+                 because a bar that stops at the jaw reads as a mouth. -->
+            <svg viewBox="0 0 24 24" class="h-5 w-5" focusable="false">
+              <circle cx="12" cy="11.5" r="6.5" fill="currentColor" />
+              <rect x="2.5" y="9" width="19" height="3.6" rx="0.5" fill="#032a2a" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="block truncate text-sm font-bold leading-tight">Face Blur &amp; Redaction Studio</span>
+            <span class="hidden text-xs text-ink-500 dark:text-ink-400 sm:block">Blur faces and redact documents without uploading anything</span>
+          </span>
+        </a>
+
+        <div class="ms-auto flex items-center gap-1">
+          <nav class="hidden items-center gap-0.5 sm:flex" aria-label="Choose a language">
+            <a href="./" hreflang="en" lang="en" aria-current="page" class="rounded-lg px-2 py-1.5 text-xs font-semibold text-veil-700 dark:text-veil-300" >EN<span class="sr-only"> — English</span></a>
+            <a href="./es/" hreflang="es" lang="es" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >ES<span class="sr-only"> — Español</span></a>
+            <a href="./pt/" hreflang="pt" lang="pt" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >PT<span class="sr-only"> — Português</span></a>
+            <a href="./fr/" hreflang="fr" lang="fr" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >FR<span class="sr-only"> — Français</span></a>
+            <a href="./hi/" hreflang="hi" lang="hi" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >HI<span class="sr-only"> — हिन्दी</span></a>
+            <a href="./id/" hreflang="id" lang="id" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >ID<span class="sr-only"> — Bahasa Indonesia</span></a>
+            <a href="./ar/" hreflang="ar" lang="ar" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >AR<span class="sr-only"> — العربية</span></a>
+          </nav>
+
+          <label class="sr-only" for="lang-select">Choose a language</label>
+          <select id="lang-select" class="select max-w-[9rem] py-1.5 text-xs sm:hidden">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ar">العربية</option>
+          </select>
+
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Switch between light and dark">
+            <svg
+              class="h-5 w-5 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" />
+            </svg>
+            <svg
+              class="hidden h-5 w-5 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-content px-4 pb-16 pt-6 sm:px-6">
+      <!-- Everything a first-time visitor needs and an editing user does not.
+           Hidden the moment an image is open, so the tool gets the window
+           rather than sitting below a permanent headline. The initial state is
+           what a crawler sees, so nothing here is lost to search. -->
+      <section id="intro">
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 id="content" class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Blur faces and redact screenshots, without uploading anything</h1>
+        <p class="mx-auto mt-3 max-w-2xl text-pretty text-base text-ink-600 dark:text-ink-300">Find every face automatically, cover what should not be public, and strip the location data your camera quietly attached. All of it happens inside this tab — the picture you are trying to protect is never sent anywhere.</p>
+        <p class="mt-3">
+          <span class="badge">Works offline</span>
+          <span class="badge">Nothing is uploaded</span>
+          <span class="badge">Free, no sign-up</span>
+        </p>
+      </div>
+
+      <!-- Drop target. Stays in the document once an image is loaded, shrunk
+           to a thin strip, so replacing the picture needs no mode change. -->
+      <div id="dropzone" class="dropzone mt-8">
+        <!-- One input, two labels. A second <input type="file"> would need its
+             own change handler, and the obvious shortcut for that is an inline
+             onchange attribute — which would force 'unsafe-inline' into
+             script-src for the whole site. `for=` costs nothing and keeps the
+             CSP at a plain 'self'. -->
+        <input id="file" type="file" accept="image/*" multiple class="sr-only" />
+        <div class="dropzone-full">
+          <p class="text-lg font-semibold">Drop a photo or screenshot here</p>
+          <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">You can also paste from the clipboard with Ctrl+V, which is usually the fastest way to redact a screenshot.</p>
+          <p class="mt-5">
+            <label for="file" class="btn-primary cursor-pointer">Choose an image</label>
+          </p>
+          <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">The file is opened directly in this tab. No upload, no server, no account.</p>
+        </div>
+        <div class="dropzone-compact flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm text-ink-600 dark:text-ink-300">Working on an image. Drop another to replace it.</span>
+          <label for="file" class="btn-secondary cursor-pointer">Replace image</label>
+        </div>
+      </div>
+      </section>
+
+      <!-- The tool, revealed once a picture is loaded. -->
+      <div id="editor" hidden class="editor-shell">
+
+        <!-- Document bar. Everything that acts on the image as a whole rather
+             than on one region lives here, which is what keeps the palette
+             about redaction and nothing else. -->
+        <div class="tool-bar">
+          <div class="tool-file min-w-0 flex-1">
+            <p id="file-name" class="truncate text-sm font-semibold"></p>
+            <p id="file-meta" class="text-xs text-ink-500 dark:text-ink-400"></p>
+          </div>
+
+          <div class="tool-group">
+            <button id="undo" type="button" class="btn-icon-sm" aria-label="Undo" title="Undo" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h8a6 6 0 110 12H8" /></svg>
+            </button>
+            <button id="redo" type="button" class="btn-icon-sm" aria-label="Redo" title="Redo" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 9h-8a6 6 0 100 12h4" /></svg>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <button id="zoom-out" type="button" class="btn-icon-sm" aria-label="Zoom out" title="Zoom out">&minus;</button>
+            <span id="zoom-level" class="min-w-[3.25rem] text-center font-mono text-xs tabular-nums">100%</span>
+            <button id="zoom-in" type="button" class="btn-icon-sm" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="zoom-fit" type="button" class="btn-icon-sm w-auto px-2">Fit</button>
+          </div>
+
+          <!-- The only route to the file picker while an image is open.
+               It used to live in the filmstrip, which appears at two
+               images, so a second image could never be added. -->
+          <button id="compare-toggle" type="button" class="btn-secondary whitespace-nowrap" aria-pressed="false">Compare</button>
+          <label for="file" class="btn-secondary cursor-pointer whitespace-nowrap">Add images</label>
+          <button id="close-image" type="button" class="btn-secondary">Close image</button>
+        </div>
+
+        <!-- The images in the batch. Hidden while there is only one, because a
+             strip of one is a row of furniture that explains nothing. -->
+        <div id="filmstrip-wrap" hidden class="filmstrip-wrap">
+          <ul id="filmstrip" class="filmstrip" role="list" aria-label="Images"></ul>
+          <div class="flex shrink-0 items-center gap-2">
+            <button id="batch-detect" type="button" class="btn-ghost whitespace-nowrap text-xs">Detect faces in all</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <!-- Canvas. Owns the viewport and its own zoom, so the page itself
+               stops scrolling while an image is open. -->
+          <section class="stage-col" aria-label="Image editor">
+            <div id="stage" class="stage">
+              <div id="stage-inner" class="stage-inner">
+                <!-- Redacted pixels. Never receives pointer events. -->
+                <canvas id="preview" width="16" height="16"></canvas>
+                <!-- The untouched original, revealed by the wipe. A third
+                     canvas rather than a re-render, so dragging the divider
+                     costs nothing and the redacted pixels are never
+                     recomputed just to look at them. -->
+                <canvas id="compare" width="16" height="16" hidden></canvas>
+                <!-- Handles and outlines. Never exported, so a handle can never
+                     be baked into somebody's published file. -->
+                <canvas id="overlay" width="16" height="16" aria-label="Redaction regions. Drag to draw a box; use the region list below to select or remove one." role="application"></canvas>
+              </div>
+
+              <!-- Download progress. Overlaid on the canvas rather than written
+                   into a status line, because 13.6 MiB arriving as one sentence
+                   whose number changes reads as a hung tab. -->
+              <div id="loader" hidden class="loader">
+                <div class="loader-card">
+                  <p id="loader-phase" class="text-sm font-semibold"></p>
+                  <div class="progress mt-3" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="loader-track">
+                    <div id="loader-bar" class="progress-bar"></div>
+                  </div>
+                  <p id="loader-detail" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                  <p id="loader-note" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+                  <button id="loader-cancel" type="button" class="btn-ghost mt-3 w-full text-xs">Cancel</button>
+                </div>
+              </div>
+              <div id="compare-divider" hidden class="compare-divider">
+                <span class="compare-grip" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <p id="status" role="status" aria-live="polite" class="mt-2 text-sm"></p>
+            <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">Drag on the image to draw a box. Click a box to select it, drag its corners to resize, press Delete to remove it. Arrow keys nudge the selection.</p>
+          </section>
+
+          <!-- Tool palette -->
+          <aside class="palette">
+            <div class="tablist" role="tablist" aria-label="Redaction regions. Drag to draw a box; use the region list below to select or remove one.">
+              <button class="tab" data-tab="draw" role="tab" aria-selected="true" type="button">Draw</button>
+              <button class="tab" data-tab="style" role="tab" aria-selected="false" tabindex="-1" type="button">Style</button>
+              <button class="tab" data-tab="detect" role="tab" aria-selected="false" tabindex="-1" type="button">Detect</button>
+              <button class="tab" data-tab="meta" role="tab" aria-selected="false" tabindex="-1" type="button">Info</button>
+              <button class="tab" data-tab="save" role="tab" aria-selected="false" tabindex="-1" type="button">Save</button>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <!-- ----------------------------- Draw ---------------------------- -->
+            <div data-panel="draw" class="panel">
+              <div class="card">
+                <h2 class="text-sm font-bold">Shape</h2>
+                <div class="mt-3 grid grid-cols-3 gap-2">
+                  <button type="button" class="toggle px-2 text-xs" data-tool="rect" aria-pressed="true">Rectangle</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="ellipse" aria-pressed="false">Oval</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="lasso" aria-pressed="false">Lasso</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="polygon" aria-pressed="false">Polygon</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="brush" aria-pressed="false">Brush</button>
+                </div>
+                <button id="whole-image" type="button" class="btn-secondary mt-2 w-full text-xs">Whole image</button>
+                <p id="tool-hint" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+
+                <div id="brush-row" class="mt-4" hidden>
+                  <label class="field-label" for="brush-size">
+                    Brush size
+                    <span id="brush-label" class="field-value"></span>
+                  </label>
+                  <input id="brush-size" class="range" type="range" min="4" max="120" step="1" />
+                </div>
+              </div>
+              <div class="card">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h2 class="text-sm font-bold">Regions</h2>
+                  <span id="region-count" class="field-value"></span>
+                </div>
+                <p id="region-empty" class="mt-2 text-xs text-ink-500 dark:text-ink-400">No regions yet. Drag on the image to draw one, or detect faces automatically.</p>
+                <ul id="region-list" class="mt-3 grid gap-1.5" role="list"></ul>
+                <button id="duplicate" type="button" class="btn-ghost mt-2 w-full text-xs">Duplicate region</button>
+                <button id="snap-text" type="button" class="btn-ghost mt-1 w-full text-xs">Snap to the text underneath</button>
+                <button id="keep-face" type="button" class="btn-secondary mt-2 w-full text-xs">Keep / cover face</button>
+                <button id="select-all" type="button" class="btn-ghost mt-2 w-full text-xs">Select all</button>
+              </div>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <div data-panel="style" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">Redaction style</h2>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <button type="button" class="toggle" data-style="bar" aria-pressed="false">Black bar</button>
+                  <button type="button" class="toggle" data-style="blur" aria-pressed="false">Blur</button>
+                  <button type="button" class="toggle" data-style="pixelate" aria-pressed="false">Pixelate</button>
+                  <button type="button" class="toggle" data-style="fill" aria-pressed="false">Solid fill</button>
+                </div>
+                <details class="why mt-2">
+                  <summary>Why?</summary>
+                  <p>A black bar and a solid fill delete the pixels underneath. Blur and pixelate only obscure them — strong enough for faces on social media, not for an account number.</p>
+                </details>
+
+                <div id="preset-row" class="mt-4">
+                  <span class="field-label">Blur strength</span>
+                  <div class="mt-1.5 grid grid-cols-3 gap-2">
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="light" aria-pressed="false">Light</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="strong" aria-pressed="false">Strong</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="max" aria-pressed="false">Unrecognisable</button>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="strength">
+                    Strength
+                    <span id="strength-label" class="field-value"></span>
+                  </label>
+                  <input id="strength" class="range" type="range" min="0" max="100" step="1" />
+                </div>
+
+                <div id="fill-colour-row" class="mt-4" hidden>
+                  <label class="field-label" for="fill-colour">Fill colour</label>
+                  <input id="fill-colour" type="color" class="colour-input mt-1" value="#000000" />
+                  <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">Any colour destroys the pixels equally. White reads as a deliberate gap on a document; black reads as a redaction.</p>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="feather">
+                    Edge softness
+                    <span id="feather-label" class="field-value"></span>
+                  </label>
+                  <input id="feather" class="range" type="range" min="0" max="35" step="1" />
+                  <details class="why mt-2">
+                    <summary>Why?</summary>
+                    <p>The fade only ever spreads outward, so the box you drew is always covered in full.</p>
+                  </details>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="pad">
+                    Padding
+                    <span id="pad-label" class="field-value"></span>
+                  </label>
+                  <input id="pad" class="range" type="range" min="0" max="60" step="1" />
+                  <details class="why mt-2">
+                    <summary>Why?</summary>
+                    <p>Grows every region. Too small is the dangerous direction: a clipped character leaves a partial stroke.</p>
+                  </details>
+                </div>
+
+                <label class="check mt-4 text-xs">
+                  <input id="invert" type="checkbox" />
+                  <span>Blur everything except the regions</span>
+                </label>
+                <p id="invert-warn" hidden class="note mt-2">Inverted: the regions are the only part left visible. A region in the wrong place now exposes rather than covers.</p>
+                <button id="apply-all" type="button" class="btn-secondary mt-3 w-full text-xs">Apply this style to every region</button>
+                <button id="clear" type="button" class="btn-ghost mt-2 w-full">Remove all regions</button>
+              </div>
+            </div>
+            <!-- ---------------------------- Detect --------------------------- -->
+            <div data-panel="detect" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">Find faces automatically</h2>
+                <details class="why mt-2">
+                  <summary>Why?</summary>
+                  <p>Runs a small face detector inside this tab. Optional — you can draw boxes by hand without downloading anything at all.</p>
+                </details>
+                <button id="detect" type="button" class="btn-primary mt-3 w-full">Detect faces</button>
+                <label class="check mt-2 text-xs">
+                  <input id="auto-blur" type="checkbox" />
+                  <span>Blur faces automatically when I open a photo</span>
+                </label>
+                <div class="mt-4">
+                  <label class="field-label" for="threshold">
+                    Confidence
+                    <span id="threshold-label" class="field-value"></span>
+                  </label>
+                  <input id="threshold" class="range" type="range" min="20" max="95" step="1" />
+                  <details class="why mt-2">
+                    <summary>Why?</summary>
+                    <p>Lower it to catch small or turned-away faces in a crowd. Raise it if the detector is boxing things that are not people.</p>
+                  </details>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Find text and plates</h2>
+                <details class="why mt-2">
+                  <summary>Why?</summary>
+                  <p>Looks for dense groups of strokes — printed lines and number plates. It reads nothing and downloads nothing.</p>
+                </details>
+                <button id="find-text" type="button" class="btn-secondary mt-3 w-full">Suggest regions</button>
+                <div class="mt-4">
+                  <label class="field-label" for="find-sensitivity">
+                    Sensitivity
+                    <span id="find-sensitivity-label" class="field-value"></span>
+                  </label>
+                  <input id="find-sensitivity" class="range" type="range" min="50" max="250" step="5" />
+                </div>
+                <p class="note mt-3">These are guesses, not readings. Check every one before you save — it cannot tell an account number from a heading.</p>
+              </div>
+            </div>
+
+            <!-- --------------------------- Metadata -------------------------- -->
+            <div data-panel="meta" class="panel" hidden>
+              <div id="metadata" class="card" data-severity="none">
+                <h2 class="metadata-head text-sm font-bold">What this file is carrying</h2>
+                <p id="metadata-summary" class="mt-2 text-xs text-ink-600 dark:text-ink-300"></p>
+                <ul id="metadata-list" class="mt-2" role="list"></ul>
+                <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">Everything listed here is removed from the file you download. The original on your disk is untouched.</p>
+              </div>
+            </div>
+
+            <!-- ----------------------------- Save ---------------------------- -->
+            <div data-panel="save" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">Prepare for</h2>
+                <select id="platform" class="select mt-2">
+                  <option value="">Choose a destination…</option>
+                </select>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Save the result</h2>
+                <div class="mt-3">
+                  <label class="field-label" for="format">Format</label>
+                  <select id="format" class="select mt-1">
+                    <option value="png">PNG — lossless, best for screenshots</option>
+                    <option value="jpeg">JPEG — smaller, best for photos</option>
+                    <option value="webp">WebP — smallest</option>
+                  </select>
+                </div>
+                <p id="format-warning" hidden class="note mt-3">JPEG and WebP re-compress the whole picture, which leaves ringing around a hard edge. PNG is the safe choice when a bar must hold.</p>
+                <div class="mt-3">
+                  <label class="field-label" for="resize">Downscale on save</label>
+                  <select id="resize" class="select mt-1">
+                    <option value="0">Full size</option>
+                    <option value="2048">2048 px</option>
+                    <option value="1600">1600 px</option>
+                    <option value="1080">1080 px</option>
+                    <option value="720">720 px</option>
+                  </select>
+                  <details class="why mt-2">
+                    <summary>Why?</summary>
+                    <p>A smaller file carries less of whatever survived a blur. It cannot repair a weak redaction, but it does throw away detail an attacker would start from.</p>
+                  </details>
+                </div>
+                <div id="quality-row" class="mt-3" hidden>
+                  <label class="field-label" for="quality">
+                    Quality
+                    <span id="quality-label" class="field-value"></span>
+                  </label>
+                  <input id="quality" class="range" type="range" min="40" max="100" step="1" />
+                </div>
+                <details class="why mt-2">
+                  <summary>Why?</summary>
+                  <p>The saved file is re-encoded from pixels, so EXIF, GPS and every other metadata field are gone from it.</p>
+                </details>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Check the result</h2>
+                <details class="why mt-2">
+                  <summary>Why?</summary>
+                  <p>Measures what is actually left inside each region of the finished image, rather than trusting that the operation ran.</p>
+                </details>
+                <button id="proof" type="button" class="btn-secondary mt-3 w-full">Verify</button>
+                <button id="attack" type="button" class="btn-ghost mt-2 w-full text-xs">Show what survives</button>
+                <ul id="proof-list" class="mt-3 grid gap-1.5" role="list"></ul>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">Before you publish</h2>
+                <p class="mt-2 text-xs text-ink-600 dark:text-ink-300">A blurred face next to a name badge still identifies the person. These are the nine things people miss.</p>
+                <p id="list-faces" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <p id="list-meta" class="font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <ul id="checklist" class="mt-3 grid gap-1" role="list">
+                  <li><label class="check text-xs"><input type="checkbox" /><span>House numbers and street signs</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Number plates</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Name badges, lanyards and uniforms</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>School logos and class photos</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Screens, monitors and phones in shot</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Barcodes, QR codes and tickets</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Cards, documents and account numbers</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Tattoos and distinctive marks</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>Reflections in windows, mirrors and glasses</span></label></li>
+                </ul>
+              </div>
+
+              <div id="batch-card" hidden class="card">
+                <h2 class="text-sm font-bold">Images</h2>
+                <details class="why mt-2">
+                  <summary>Why?</summary>
+                  <p>Each image keeps its own regions. Detection and the style controls act on the one you are looking at.</p>
+                </details>
+                <button id="batch-zip" type="button" class="btn-secondary mt-3 w-full">Download all as ZIP</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- What a lossy redaction leaves behind, shown rather than asserted. -->
+        <div id="attack-panel" hidden class="attack-panel">
+          <div class="attack-card">
+            <h2 class="text-sm font-bold">What survives this redaction</h2>
+            <canvas id="attack-canvas" class="attack-canvas mt-3"></canvas>
+            <p id="attack-note" class="mt-3 text-xs text-ink-600 dark:text-ink-300"></p>
+            <button id="attack-close" type="button" class="btn-secondary mt-3 w-full">Close</button>
+          </div>
+        </div>
+
+        <!-- Export, pinned. The lossy-region warning rides with it, so the one
+             caveat that matters can never be scrolled out of sight. -->
+        <div class="export-bar">
+          <p id="safety-note" hidden class="note m-0 flex-1"></p>
+          <button id="export" type="button" class="btn-primary shrink-0">Download redacted image</button>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>How to use it</h2>
+        <ol class="mt-3 grid gap-3" role="list">
+          <li class="card"><strong>1. Open your picture</strong><br />Drop it here, pick it from your device, or paste a screenshot with Ctrl+V. It is read directly in this tab.</li>
+          <li class="card"><strong>2. Cover what matters</strong><br />Press Detect faces to find people automatically, and drag on the image to cover anything the detector cannot know about — a name badge, an address, a license plate.</li>
+          <li class="card"><strong>3. Pick a style honestly</strong><br />Blur looks softer. A black bar is the only option that genuinely deletes what was underneath. For documents, choose the bar.</li>
+          <li class="card"><strong>4. Download</strong><br />The file is rebuilt from pixels, so the redaction is baked in and the metadata is gone. Your original file is never modified.</li>
+        </ol>
+
+        <h2>Which styles actually destroy the data</h2>
+        <p class="mt-3">These four options are not four flavours of the same thing. Two of them delete the pixels underneath and two only hide them, and the difference decides whether your file is safe to publish.</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-start text-sm">
+            <caption class="sr-only">Redaction styles compared by whether they can be reversed</caption>
+            <thead>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">Style</th>
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">Can it be reversed?</th>
+                <th scope="col" class="py-2 text-start font-semibold">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Black bar</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">No — data is gone</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Every pixel in the region is replaced by one constant value. The original is not attenuated or spread out, it is simply no longer in the file.</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Solid fill</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">No — data is gone</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Identical to the black bar, in a colour of your choosing. The underlying values are overwritten, not blended.</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Pixelate</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">Partly — data remains</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Each block becomes its average. Detail inside a block is destroyed, but the grid of averages is still a very low-resolution picture of what was there — which is how pixelated text has repeatedly been read back.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-2 pe-4 text-start font-medium">Blur</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">Partly — data remains</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">Blurring is a convolution, and convolutions can in principle be inverted. A heavy blur makes that impractical rather than impossible, which is why this tool scales the radius with the size of the region.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Why this runs in your browser</h2>
+        <p class="mt-3">There is an obvious problem with an online redaction tool: to use it, you would have to upload the very picture you are trying to keep private. The file would sit on somebody&#39;s server, pass through somebody&#39;s logs, and be backed up somewhere you cannot see.</p>
+        <p class="mt-3">This tool has no server to upload to. The page is static, the face detector is a file your browser downloads and runs locally, and every pixel stays in this tab. Load the page once and you can turn off your connection entirely — it will keep working.</p>
+      </section>
+
+      <!-- Internal links: the four landing-page families -->
+      <section class="mx-auto mt-16 max-w-5xl">
+        <h2 class="text-xl font-bold">Every tool</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./blur-faces/">Blur faces</a>
+          <a class="badge" href="./pixelate-faces/">Pixelate faces</a>
+          <a class="badge" href="./black-bar-redaction/">Black bar redaction</a>
+          <a class="badge" href="./redact-screenshot/">Redact a screenshot</a>
+          <a class="badge" href="./remove-exif-gps-data/">Remove EXIF and GPS</a>
+          <a class="badge" href="./blur-license-plate/">Blur a license plate</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">Blurring faces in a particular kind of photo</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./blur-faces-in-group-photo/">Group photos</a>
+          <a class="badge" href="./blur-faces-in-class-photo/">Class photos</a>
+          <a class="badge" href="./blur-faces-in-crowd-photo/">Crowds</a>
+          <a class="badge" href="./blur-faces-in-protest-photo/">Protest photos</a>
+          <a class="badge" href="./blur-child-face-in-photo/">A child&#39;s face</a>
+          <a class="badge" href="./blur-faces-in-wedding-photo/">Wedding photos</a>
+          <a class="badge" href="./blur-bystanders-in-travel-photo/">Travel photos</a>
+          <a class="badge" href="./blur-faces-in-cctv-screenshot/">CCTV screenshots</a>
+          <a class="badge" href="./blur-faces-in-street-photo/">Street photography</a>
+          <a class="badge" href="./blur-faces-in-party-photo/">Party photos</a>
+          <a class="badge" href="./blur-faces-in-team-photo/">Team photos</a>
+          <a class="badge" href="./blur-faces-in-school-trip-photo/">School trip photos</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">Redacting a particular kind of document</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./redact-bank-statement/">Bank statement</a>
+          <a class="badge" href="./redact-passport-scan/">Passport scan</a>
+          <a class="badge" href="./redact-drivers-license/">Driving licence</a>
+          <a class="badge" href="./redact-id-card/">ID card</a>
+          <a class="badge" href="./redact-medical-record/">Medical record</a>
+          <a class="badge" href="./redact-invoice/">Invoice</a>
+          <a class="badge" href="./redact-payslip/">Payslip</a>
+          <a class="badge" href="./redact-utility-bill/">Utility bill</a>
+          <a class="badge" href="./redact-lease-agreement/">Lease agreement</a>
+          <a class="badge" href="./redact-tax-return/">Tax return</a>
+          <a class="badge" href="./redact-resume-cv/">Résumé or CV</a>
+          <a class="badge" href="./redact-insurance-document/">Insurance document</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">Preparing an image for a particular platform</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./blur-faces-for-instagram/">Instagram</a>
+          <a class="badge" href="./blur-faces-for-facebook/">Facebook</a>
+          <a class="badge" href="./blur-faces-for-x-twitter/">X (Twitter)</a>
+          <a class="badge" href="./blur-faces-for-linkedin/">LinkedIn</a>
+          <a class="badge" href="./blur-faces-in-youtube-thumbnail/">YouTube thumbnails</a>
+          <a class="badge" href="./blur-faces-for-tiktok/">TikTok</a>
+          <a class="badge" href="./blur-faces-for-reddit/">Reddit</a>
+          <a class="badge" href="./blur-faces-for-whatsapp/">WhatsApp</a>
+        </ul>
+      </section>
+
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>Frequently asked questions</h2>
+        <div class="mt-3 space-y-2">
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Does my photo get uploaded anywhere?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">No. The page is static files with no backend to receive an upload. Your image is opened by the browser, edited in memory, and saved back to your device. You can confirm this by loading the page, disconnecting from the internet, and using the tool normally.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Can a blurred or pixelated face be recovered?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Sometimes, yes — which is why this tool says so plainly. Blurring is a mathematical operation that can in principle be inverted, and a pixelated region is still a low-resolution image of whatever was underneath. For anything that genuinely must not be recoverable, such as an account number or a face in a sensitive context, use the black bar, which replaces the pixels entirely.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              What metadata does it remove?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">All of it. The downloaded file is re-encoded from raw pixels, so GPS coordinates, the date, your camera&#39;s make, model and serial number, editing software, author fields and manufacturer data blocks are all absent from the result. The panel on the right lists what was found in your file before it is removed.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Why does face detection need a download?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Because the detection runs on your device rather than on a server, your device needs the detector. It is a one-time download, kept in your browser&#39;s cache afterwards, and it is entirely optional — drawing boxes by hand and stripping metadata both work without downloading anything.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Will it find every face?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">No automatic detector does. It is reliable on faces that are reasonably large and facing roughly forward, and it struggles with very small faces in a crowd, people turned away, and heavy motion blur. Always look over the result yourself and add boxes by hand where it missed something — the review is the part that matters.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              Does it work on my phone?
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">Yes. Manual redaction and metadata removal are lightweight enough for any modern phone. Automatic detection asks for a larger one-time download, so on a metered connection you may prefer to do that part on Wi-Fi, or skip it and draw the boxes yourself.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900">
+      <div class="mx-auto max-w-content px-4 py-10 sm:px-6">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="text-sm font-bold">Face Blur &amp; Redaction Studio</p>
+            <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">Your images are never uploaded. This site has no account system and no image storage.</p>
+            <p class="mt-3 flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400">
+              <span data-storage-state>Settings are saved on this device</span>
+            </p>
+            <button type="button" class="btn-ghost mt-2 px-2 py-1 text-xs" data-reset-storage>Clear saved settings</button>
+          </div>
+          <nav aria-labelledby="foot-tools">
+            <p class="text-sm font-bold" id="foot-tools">Tools</p>
+            <ul class="mt-2 space-y-1.5 text-sm" role="list">
+              <li><a class="link" href="./blur-faces/">Blur faces</a></li>
+              <li><a class="link" href="./pixelate-faces/">Pixelate faces</a></li>
+              <li><a class="link" href="./black-bar-redaction/">Black bar redaction</a></li>
+              <li><a class="link" href="./redact-screenshot/">Redact a screenshot</a></li>
+              <li><a class="link" href="./remove-exif-gps-data/">Remove EXIF and GPS</a></li>
+              <li><a class="link" href="./blur-license-plate/">Blur a license plate</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="foot-langs">
+            <p class="text-sm font-bold" id="foot-langs">Languages</p>
+            <ul class="mt-2 grid grid-cols-2 gap-1.5 text-sm" role="list">
+              <li><a class="font-semibold" href="./" hreflang="en" lang="en" aria-current="page" >English</a></li>
+              <li><a class="link" href="./es/" hreflang="es" lang="es" >Español</a></li>
+              <li><a class="link" href="./pt/" hreflang="pt" lang="pt" >Português</a></li>
+              <li><a class="link" href="./fr/" hreflang="fr" lang="fr" >Français</a></li>
+              <li><a class="link" href="./hi/" hreflang="hi" lang="hi" >हिन्दी</a></li>
+              <li><a class="link" href="./id/" hreflang="id" lang="id" >Bahasa Indonesia</a></li>
+              <li><a class="link" href="./ar/" hreflang="ar" lang="ar" >العربية</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="foot-legal">
+            <p class="text-sm font-bold" id="foot-legal">About and legal</p>
+            <ul class="mt-2 space-y-1.5 text-sm" role="list">
+              <li><a class="link" href="./privacy/">Privacy</a></li>
+              <li><a class="link" href="./terms/">Terms</a></li>
+              <li><a class="link" href="./about/">About</a></li>
+              <li><a class="link" href="./contact/">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="mt-8 border-t border-ink-200 pt-6 dark:border-ink-800">
+          <p class="text-xs text-ink-500 dark:text-ink-400">Provided as-is, with no warranty. Review every redaction yourself before publishing — you are responsible for what you share.</p>
+          <!-- Rendered with the build year, then re-rendered by chrome.js with
+               the browser's current year, so a page cached across New Year's
+               Eve never shows a stale copyright. -->
+          <p class="mt-2 text-xs text-ink-500 dark:text-ink-400" data-copyright>© 2026 Face Blur &amp; Redaction Studio</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="application/json" id="i18n-dict">{"app.name":"Face Blur & Redaction Studio","app.tagline":"Blur faces and redact documents without uploading anything","app.badgeOffline":"Works offline","app.badgeNoUpload":"Nothing is uploaded","app.badgeFree":"Free, no sign-up","app.canvasHint":"Drag on the image to draw a box. Click a box to select it, drag its corners to resize, press Delete to remove it. Arrow keys nudge the selection.","a11y.skip":"Skip to the tool","a11y.canvas":"Image editor","a11y.overlay":"Redaction regions. Drag to draw a box; use the region list below to select or remove one.","a11y.removeRegion":"Remove region {n}","a11y.langPicker":"Choose a language","a11y.theme":"Switch between light and dark","a11y.breadcrumb":"Breadcrumb","common.faq":"Frequently asked questions","common.reset":"Clear saved settings","common.saved":"Settings are saved on this device","common.notSaved":"Settings will not persist in this browser","pick.heading":"Drop a photo or screenshot here","pick.hint":"You can also paste from the clipboard with Ctrl+V, which is usually the fastest way to redact a screenshot.","pick.button":"Choose an image","pick.privacy":"The file is opened directly in this tab. No upload, no server, no account.","pick.replaceHint":"Working on an image. Drop another to replace it.","pick.replaceButton":"Replace image","det.heading":"Find faces automatically","det.explain":"Runs a small face detector inside this tab. Optional — you can draw boxes by hand without downloading anything at all.","det.button":"Detect faces","det.threshold":"Confidence","det.thresholdLabel":"{value}","det.thresholdHint":"Lower it to catch small or turned-away faces in a crowd. Raise it if the detector is boxing things that are not people.","det.consent":"Face detection needs a one-time download of about {size}, kept on this device afterwards. Nothing is uploaded. Continue?","det.loading":"Starting the face detector…","det.downloading":"Downloading the detector… {percent}%","det.found":{"one":"Found {count} face.","other":"Found {count} faces."},"det.none":"No faces found. Try lowering the confidence, or draw boxes by hand.","redact.heading":"Redaction style","redact.style.bar":"Black bar","redact.style.blur":"Blur","redact.style.pixelate":"Pixelate","redact.style.fill":"Solid fill","redact.safetyExplain":"A black bar and a solid fill delete the pixels underneath. Blur and pixelate only obscure them — strong enough for faces on social media, not for an account number.","redact.strength":"Strength","redact.clearAll":"Remove all regions","redact.blocksLabel":"{count} blocks","redact.radiusLabel":"{px} px radius","redact.noStrength":"Not adjustable","out.heading":"Save the result","out.format":"Format","out.formatPng":"PNG — lossless, best for screenshots","out.formatJpeg":"JPEG — smaller, best for photos","out.formatWebp":"WebP — smallest","out.quality":"Quality","out.button":"Download redacted image","out.note":"The saved file is re-encoded from pixels, so EXIF, GPS and every other metadata field are gone from it.","out.loaded":"Loaded {name} — {dims}, {size}.","out.rendering":"Rendering at full resolution…","out.saved":"Saved. {size}.","out.regionsHeading":"Regions","out.regionsEmpty":"No regions yet. Drag on the image to draw one, or detect faces automatically.","out.regionCount":{"one":"{count} region","other":"{count} regions"},"out.regionFace":"Face {n} — {style}","out.regionManual":"Region {n} — {style}","exif.heading":"What this file is carrying","exif.strippedNote":"Everything listed here is removed from the file you download. The original on your disk is untouched.","exif.none":"No camera, location or identifying metadata found in this file.","exif.found":{"one":"Found {count} item of metadata in this file.","other":"Found {count} items of metadata in this file."},"exif.viewOnMap":"See this spot on a map","exif.gps":"GPS coordinates","exif.altitude":"Altitude","exif.taken":"Date taken","exif.camera":"Camera","exif.serial":"Camera serial number","exif.owner":"Owner or author","exif.software":"Software","exif.uniqueId":"Image ID","exif.makerNote":"Manufacturer data block","exif.xmp":"XMP metadata","exif.textChunks":"Embedded text blocks","err.notAnImage":"That file is not an image this browser can open.","err.decodeFailed":"Could not open that image: {message}","err.detectFailed":"Face detection failed: {message}","err.exportFailed":"Could not save the image: {message}","err.ineffective":{"one":"{count} region changed no pixels, so the file was not saved. Move or resize it and try again.","other":"{count} regions changed no pixels, so the file was not saved. Move or resize them and try again."},"warn.allIrreversible":"Every region on this image deletes the pixels underneath. The result cannot be reversed.","warn.someLossy":{"one":"{count} region uses blur or pixelation, which obscure rather than delete. Use a black bar for anything that must not be recoverable.","other":"{count} regions use blur or pixelation, which obscure rather than delete. Use a black bar for anything that must not be recoverable."},"warn.noRegions":"No regions have been drawn, so nothing will be covered. The metadata will still be stripped. Save anyway?","foot.copyright":"© {year} {name}","foot.tools":"Tools","foot.languages":"Languages","foot.legalHeading":"About and legal","foot.privacy":"Your images are never uploaded. This site has no account system and no image storage.","foot.disclaimer":"Provided as-is, with no warranty. Review every redaction yourself before publishing — you are responsible for what you share.","app.shortName":"Face Blur","det.phaseFetch":"Downloading the detector","det.phasePrepare":"Preparing the detector","det.phaseRun":"Looking for faces","det.phaseNote":"This part takes a few seconds and downloads nothing more.","det.bytes":"{done} of {total}","det.cancel":"Cancel","det.cancelled":"Download cancelled. Nothing was kept.","det.ready":"The detector is already on this device — nothing to download.","redact.feather":"Edge softness","redact.featherLabel":"{px} px","redact.featherHint":"The fade only ever spreads outward, so the box you drew is always covered in full.","redact.pad":"Padding","redact.padLabel":"{percent}%","redact.padHint":"Grows every region. Too small is the dangerous direction: a clipped character leaves a partial stroke.","redact.applyToAll":"Apply this style to every region","find.heading":"Find text and plates","find.explain":"Looks for dense groups of strokes — printed lines and number plates. It reads nothing and downloads nothing.","find.button":"Suggest regions","find.sensitivity":"Sensitivity","find.none":"Nothing text-like found. Raise the sensitivity, or draw boxes by hand.","find.review":"These are guesses, not readings. Check every one before you save — it cannot tell an account number from a heading.","proof.heading":"Check the result","proof.explain":"Measures what is actually left inside each region of the finished image, rather than trusting that the operation ran.","proof.button":"Verify","proof.solid":"Region {n}: one solid colour, fully opaque. Nothing recoverable.","proof.lossy":"Region {n}: {colours} colours remain. This obscures, it does not delete.","proof.translucent":"Region {n} is NOT fully opaque. Do not publish this — raising the exposure would bring it back.","proof.allSolid":"Every region holds one solid colour. Nothing underneath survived.","batch.heading":"Images","batch.add":"Add images","batch.hint":"Each image keeps its own regions. Detection and the style controls act on the one you are looking at.","batch.detectAll":"Detect faces in all","batch.downloadAll":"Download all as ZIP","batch.working":"Image {done} of {total}…","batch.zipped":"Saved {count} images, {size}.","batch.remove":"Remove image {n}","batch.skipped":"{count} had no regions and were saved with metadata stripped only.","out.lossyFormat":"JPEG and WebP re-compress the whole picture, which leaves ringing around a hard edge. PNG is the safe choice when a bar must hold.","out.selected":"{count} selected","redact.fillColour":"Fill colour","redact.fillHint":"Any colour destroys the pixels equally. White reads as a deliberate gap on a document; black reads as a redaction.","shape.heading":"Shape","shape.rect":"Rectangle","shape.ellipse":"Oval","shape.lasso":"Lasso","shape.polygon":"Polygon","shape.brush":"Brush","shape.brushSize":"Brush size","shape.brushLabel":"{px} px","shape.hintRect":"Drag to draw a box.","shape.hintLasso":"Draw around whatever you want covered, then let go. It closes itself.","shape.hintPolygon":"Click each corner. Click the first point again, or press Enter, to close it.","shape.hintBrush":"Paint over anything — a tattoo, a logo, a reflection. Works on any shape.","shape.cancel":"Press Escape to discard the shape you are drawing.","common.why":"Why?","compare.on":"Comparing — drag to wipe. Left is redacted, right is the original.","compare.hint":"Editing is paused while comparing, so a drag moves the divider instead of drawing.","shape.whole":"Whole image","keep.button":"Keep / cover face","keep.kept":"{count} face left visible on purpose.","keep.covered":"{count} face will be covered again.","keep.badge":"kept","cover.ok":"All {found} detected faces are covered.","cover.missing":"{found} faces found, {covered} covered, {kept} kept on purpose — {missing} is NOT covered.","cover.confirm":"Save anyway?","preset.heading":"Blur strength","preset.light":"Light","preset.strong":"Strong","preset.max":"Unrecognisable","auto.blur":"Blur faces automatically when I open a photo","invert.label":"Blur everything except the regions","invert.warn":"Inverted: the regions are the only part left visible. A region in the wrong place now exposes rather than covers.","out.resize":"Downscale on save","out.resizeFull":"Full size","out.resizeHint":"A smaller file carries less of whatever survived a blur. It cannot repair a weak redaction, but it does throw away detail an attacker would start from.","snap.none":"No text found under that region.","snap.done":"Snapped to the text underneath.","plat.heading":"Prepare for","plat.none":"Choose a destination…","plat.applied":"Set to {format} at {size}px for {name}.","plat.fullSize":"Set to {format} at full size for {name}.","list.heading":"Before you publish","list.intro":"A blurred face next to a name badge still identifies the person. These are the nine things people miss.","list.i1":"House numbers and street signs","list.i2":"Number plates","list.i3":"Name badges, lanyards and uniforms","list.i4":"School logos and class photos","list.i5":"Screens, monitors and phones in shot","list.i6":"Barcodes, QR codes and tickets","list.i7":"Cards, documents and account numbers","list.i8":"Tattoos and distinctive marks","list.i9":"Reflections in windows, mirrors and glasses","list.faces":"{found} faces detected · {covered} covered · {kept} kept","list.meta":"{count} metadata items will be removed","attack.button":"Show what survives","attack.heading":"What survives this redaction","attack.pixelate":"A mosaic is a downscaled photograph. This is that photograph, enlarged — nothing was extracted, it was simply still there. Published attacks start here and match it against rendered candidates.","attack.blur":"A blur attenuates detail rather than removing it. This is the same region with its contrast stretched — the cheapest recovery there is. A real attacker deconvolves.","attack.none":"Select a blurred or pixelated region first. A black bar leaves nothing to show.","attack.close":"Close"}</script>
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>

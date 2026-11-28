@@ -1,0 +1,29 @@
+# Keep git's line-ending conversion away from binary files.
+#
+# Git guesses text-or-binary from the first few kilobytes, and the guess can
+# come out wrong for a format that opens with readable headers before any
+# compressed data. With core.autocrlf on, a wrong guess rewrites every LF in
+# the file as CRLF on checkout, so a fresh clone gets a file that differs from
+# the one that was committed — silently, because most readers are forgiving.
+#
+# Everything here is matched by extension rather than left to the heuristic.
+
+*.onnx  binary
+*.wasm  binary
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.mp4   binary
+*.webm  binary
+*.mp3   binary
+*.wav   binary
+*.zip   binary
+*.tgz   binary

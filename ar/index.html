@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="scroll-pt-20">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>طمس الوجوه وحجب لقطات الشاشة عبر الإنترنت — لا شيء يغادر متصفحك</title>
+    <meta name="description" content="أداة مجانية لطمس الوجوه وحجب الصور. تتعرّف على الوجوه تلقائياً، وتغطّي النصوص الحساسة بشريط أسود، وتزيل بيانات EXIF وGPS. صورتك لا تغادر جهازك أبداً." />
+    <meta name="keywords" content="طمس الوجوه، حجب لقطة شاشة، تمويه الوجه، إزالة exif، إزالة gps من الصورة، تبكسل الوجه، شريط أسود، إخفاء هوية الصورة" />
+    <link rel="canonical" href="https://face-blur-redaction-studio.pages.dev/ar/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c867e" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Face Blur &amp; Redaction Studio" />
+    <meta property="og:title" content="طمّس الوجوه واحجب لقطات الشاشة — دون رفع أي شيء" />
+    <meta property="og:description" content="تعرّف تلقائي على الوجوه، وحجب بشريط أسود، وإزالة بيانات EXIF وGPS، كل ذلك داخل متصفحك. الصورة التي تحميها لا تُرفع أبداً." />
+    <meta property="og:url" content="https://face-blur-redaction-studio.pages.dev/ar/" />
+    <meta property="og:image" content="https://face-blur-redaction-studio.pages.dev/assets/og/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="طمّس الوجوه واحجب لقطات الشاشة — دون رفع أي شيء" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="id_ID" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="طمّس الوجوه واحجب لقطات الشاشة — دون رفع أي شيء" />
+    <meta name="twitter:description" content="تعرّف تلقائي على الوجوه، وحجب بشريط أسود، وإزالة بيانات EXIF وGPS، كل ذلك داخل متصفحك. الصورة التي تحميها لا تُرفع أبداً." />
+    <meta name="twitter:image" content="https://face-blur-redaction-studio.pages.dev/assets/og/cover.png" />
+
+    <link rel="alternate" hreflang="en" href="https://face-blur-redaction-studio.pages.dev/" />
+    <link rel="alternate" hreflang="es" href="https://face-blur-redaction-studio.pages.dev/es/" />
+    <link rel="alternate" hreflang="pt" href="https://face-blur-redaction-studio.pages.dev/pt/" />
+    <link rel="alternate" hreflang="fr" href="https://face-blur-redaction-studio.pages.dev/fr/" />
+    <link rel="alternate" hreflang="hi" href="https://face-blur-redaction-studio.pages.dev/hi/" />
+    <link rel="alternate" hreflang="id" href="https://face-blur-redaction-studio.pages.dev/id/" />
+    <link rel="alternate" hreflang="ar" href="https://face-blur-redaction-studio.pages.dev/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://face-blur-redaction-studio.pages.dev/" />
+
+    <link rel="icon" href="../assets/icon/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png" />
+    <link rel="manifest" href="../assets/site.webmanifest" />
+
+    <link rel="stylesheet" href="../assets/css/app.css?v=9e583f10" />
+
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Face Blur & Redaction Studio","alternateName":"طمس الوجوه وحجب لقطات الشاشة عبر الإنترنت — لا شيء يغادر متصفحك","url":"https://face-blur-redaction-studio.pages.dev/ar/","description":"أداة مجانية لطمس الوجوه وحجب الصور. تتعرّف على الوجوه تلقائياً، وتغطّي النصوص الحساسة بشريط أسود، وتزيل بيانات EXIF وGPS. صورتك لا تغادر جهازك أبداً.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any browser","browserRequirements":"Requires JavaScript","inLanguage":"ar","isAccessibleForFree":true,"isFamilyFriendly":true,"image":"https://face-blur-redaction-studio.pages.dev/assets/og/cover.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["اكتشاف تلقائي للوجوه","مربعات حجب يدوية","إزالة بيانات EXIF وGPS","يعمل دون اتصال تماماً"],"permissions":"none","storageRequirements":"Local browser storage only"},{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"هل تُرفع صورتي إلى أي مكان؟","acceptedAnswer":{"@type":"Answer","text":"لا. الصفحة ملفات ساكنة لا يقف خلفها أي خادم قادر على استقبال رفع. متصفحك هو الذي يفتح صورتك، ويحرّرها في الذاكرة، ويحفظها مجدداً على جهازك. ويمكنك التأكد بنفسك: حمّل الصفحة، ثم اقطع الإنترنت، ثم استخدم الأداة كالمعتاد."}},{"@type":"Question","name":"هل يمكن استرجاع وجه مموّه أو مبكسل؟","acceptedAnswer":{"@type":"Answer","text":"أحياناً نعم — ولهذا تقولها هذه الأداة صراحةً. التمويه عملية رياضية يمكن عكسها من حيث المبدأ، والمنطقة المبكسلة تظل صورة منخفضة الدقة لما كان تحتها. أما ما يجب ألّا يكون قابلاً للاسترجاع حقاً، كرقم حساب أو وجه في سياق حسّاس، فاستخدم له الشريط الأسود الذي يستبدل البكسلات بالكامل."}},{"@type":"Question","name":"ما البيانات الوصفية التي تُزال؟","acceptedAnswer":{"@type":"Answer","text":"كلها. يُعاد ترميز الملف المنزَّل انطلاقاً من البكسلات الخام، ولذلك تغيب عن النتيجة إحداثيات GPS والتاريخ وماركة كاميرتك وطرازها ورقمها التسلسلي وبرنامج التحرير وحقول المؤلف وكتل بيانات الشركة المصنّعة. واللوحة على اليمين تسرد ما عُثر عليه في ملفك قبل إزالته."}},{"@type":"Question","name":"لماذا يحتاج اكتشاف الوجوه إلى تنزيل؟","acceptedAnswer":{"@type":"Answer","text":"لأن الاكتشاف يجري على جهازك لا على خادم، ولذلك يحتاج جهازك إلى النموذج. هو تنزيل لمرة واحدة يبقى بعدها في ذاكرة المتصفح المؤقتة، وهو اختياري تماماً: فرسم المربعات يدوياً وإزالة البيانات الوصفية يعملان دون تنزيل أي شيء."}},{"@type":"Question","name":"هل سيعثر على كل وجه؟","acceptedAnswer":{"@type":"Answer","text":"لا يفعل ذلك أي نموذج تلقائي. هو موثوق مع الوجوه الكبيرة نسبياً والمواجهة تقريباً، ويتعثّر مع الوجوه الصغيرة جداً وسط الحشود، ومع المُدِيرين ظهورهم، ومع التمويه الناتج عن الحركة الشديدة. راجع النتيجة بنفسك دائماً وأضف مربعات يدوياً حيثما فاته شيء — فهذه المراجعة هي الجزء المهم."}},{"@type":"Question","name":"هل يعمل على هاتفي؟","acceptedAnswer":{"@type":"Answer","text":"نعم. الحجب اليدوي وإزالة البيانات الوصفية خفيفان بما يكفي لأي هاتف حديث. أما الاكتشاف التلقائي فيطلب تنزيلاً أكبر لمرة واحدة، لذا قد تفضّل على باقة بيانات محدودة أن تنجز هذا الجزء عبر الواي فاي، أو أن تتخطاه وترسم المربعات بنفسك."}}]}]</script>
+
+    <!-- Applies the saved theme before first paint. A separate file rather than
+         an inline block, which is what keeps script-src at a plain 'self'. -->
+    <script src="../assets/js/theme.js"></script>
+
+  </head>
+
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-veil-600 focus:px-4 focus:py-2 focus:text-white"
+      >انتقل إلى الأداة</a
+    >
+
+    <header
+      class="sticky top-0 z-40 border-b border-ink-200/80 bg-ink-50/85 backdrop-blur dark:border-ink-800/80 dark:bg-ink-950/85"
+    >
+      <div class="mx-auto flex max-w-content items-center gap-3 px-4 py-2.5 sm:px-6">
+        <a href="../" class="flex min-w-0 items-center gap-2.5">
+          <span
+            class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-veil-600 text-white shadow-sm"
+            aria-hidden="true"
+          >
+            <!-- A head with a redaction bar across the eyes, matching the
+                 favicon and the social card. Filled rather than stroked, so
+                 it stays legible at this size; the bar overshoots the head
+                 because a bar that stops at the jaw reads as a mouth. -->
+            <svg viewBox="0 0 24 24" class="h-5 w-5" focusable="false">
+              <circle cx="12" cy="11.5" r="6.5" fill="currentColor" />
+              <rect x="2.5" y="9" width="19" height="3.6" rx="0.5" fill="#032a2a" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="block truncate text-sm font-bold leading-tight">Face Blur &amp; Redaction Studio</span>
+            <span class="hidden text-xs text-ink-500 dark:text-ink-400 sm:block">طمّس الوجوه واحجب المستندات دون رفع أي شيء</span>
+          </span>
+        </a>
+
+        <div class="ms-auto flex items-center gap-1">
+          <nav class="hidden items-center gap-0.5 sm:flex" aria-label="اختيار اللغة">
+            <a href="../" hreflang="en" lang="en" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >EN<span class="sr-only"> — English</span></a>
+            <a href="../es/" hreflang="es" lang="es" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >ES<span class="sr-only"> — Español</span></a>
+            <a href="../pt/" hreflang="pt" lang="pt" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >PT<span class="sr-only"> — Português</span></a>
+            <a href="../fr/" hreflang="fr" lang="fr" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >FR<span class="sr-only"> — Français</span></a>
+            <a href="../hi/" hreflang="hi" lang="hi" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >HI<span class="sr-only"> — हिन्दी</span></a>
+            <a href="../id/" hreflang="id" lang="id" class="rounded-lg px-2 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100" >ID<span class="sr-only"> — Bahasa Indonesia</span></a>
+            <a href="../ar/" hreflang="ar" lang="ar" aria-current="page" class="rounded-lg px-2 py-1.5 text-xs font-semibold text-veil-700 dark:text-veil-300" >AR<span class="sr-only"> — العربية</span></a>
+          </nav>
+
+          <label class="sr-only" for="lang-select">اختيار اللغة</label>
+          <select id="lang-select" class="select max-w-[9rem] py-1.5 text-xs sm:hidden">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ar" selected>العربية</option>
+          </select>
+
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="التبديل بين الفاتح والداكن">
+            <svg
+              class="h-5 w-5 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" />
+            </svg>
+            <svg
+              class="hidden h-5 w-5 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-content px-4 pb-16 pt-6 sm:px-6">
+      <!-- Everything a first-time visitor needs and an editing user does not.
+           Hidden the moment an image is open, so the tool gets the window
+           rather than sitting below a permanent headline. The initial state is
+           what a crawler sees, so nothing here is lost to search. -->
+      <section id="intro">
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 id="content" class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">طمّس الوجوه واحجب لقطات الشاشة دون رفع أي شيء</h1>
+        <p class="mx-auto mt-3 max-w-2xl text-pretty text-base text-ink-600 dark:text-ink-300">اعثر على كل وجه تلقائياً، وغطِّ ما لا ينبغي أن يكون علنياً، وأزل بيانات الموقع التي أضافها جهازك بصمت. كل هذا يحدث داخل هذه التبويبة — فالصورة التي تحاول حمايتها لا تُرسل إلى أي مكان.</p>
+        <p class="mt-3">
+          <span class="badge">يعمل دون اتصال</span>
+          <span class="badge">لا يُرفع أي شيء</span>
+          <span class="badge">مجاني وبلا تسجيل</span>
+        </p>
+      </div>
+
+      <!-- Drop target. Stays in the document once an image is loaded, shrunk
+           to a thin strip, so replacing the picture needs no mode change. -->
+      <div id="dropzone" class="dropzone mt-8">
+        <!-- One input, two labels. A second <input type="file"> would need its
+             own change handler, and the obvious shortcut for that is an inline
+             onchange attribute — which would force 'unsafe-inline' into
+             script-src for the whole site. `for=` costs nothing and keeps the
+             CSP at a plain 'self'. -->
+        <input id="file" type="file" accept="image/*" multiple class="sr-only" />
+        <div class="dropzone-full">
+          <p class="text-lg font-semibold">أفلت هنا صورة أو لقطة شاشة</p>
+          <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">يمكنك أيضاً اللصق من الحافظة بـ Ctrl+V، وهي عادةً أسرع طريقة لحجب لقطة شاشة.</p>
+          <p class="mt-5">
+            <label for="file" class="btn-primary cursor-pointer">اختر صورة</label>
+          </p>
+          <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">يُفتح الملف مباشرةً في هذه التبويبة. بلا رفع، وبلا خادم، وبلا حساب.</p>
+        </div>
+        <div class="dropzone-compact flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm text-ink-600 dark:text-ink-300">العمل جارٍ على صورة. أفلت صورة أخرى لاستبدالها.</span>
+          <label for="file" class="btn-secondary cursor-pointer">استبدال الصورة</label>
+        </div>
+      </div>
+      </section>
+
+      <!-- The tool, revealed once a picture is loaded. -->
+      <div id="editor" hidden class="editor-shell">
+
+        <!-- Document bar. Everything that acts on the image as a whole rather
+             than on one region lives here, which is what keeps the palette
+             about redaction and nothing else. -->
+        <div class="tool-bar">
+          <div class="tool-file min-w-0 flex-1">
+            <p id="file-name" class="truncate text-sm font-semibold"></p>
+            <p id="file-meta" class="text-xs text-ink-500 dark:text-ink-400"></p>
+          </div>
+
+          <div class="tool-group">
+            <button id="undo" type="button" class="btn-icon-sm" aria-label="تراجع" title="تراجع" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h8a6 6 0 110 12H8" /></svg>
+            </button>
+            <button id="redo" type="button" class="btn-icon-sm" aria-label="إعادة" title="إعادة" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 9h-8a6 6 0 100 12h4" /></svg>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <button id="zoom-out" type="button" class="btn-icon-sm" aria-label="تصغير" title="تصغير">&minus;</button>
+            <span id="zoom-level" class="min-w-[3.25rem] text-center font-mono text-xs tabular-nums">100%</span>
+            <button id="zoom-in" type="button" class="btn-icon-sm" aria-label="تكبير" title="تكبير">+</button>
+            <button id="zoom-fit" type="button" class="btn-icon-sm w-auto px-2">ملاءمة</button>
+          </div>
+
+          <!-- The only route to the file picker while an image is open.
+               It used to live in the filmstrip, which appears at two
+               images, so a second image could never be added. -->
+          <button id="compare-toggle" type="button" class="btn-secondary whitespace-nowrap" aria-pressed="false">قارن</button>
+          <label for="file" class="btn-secondary cursor-pointer whitespace-nowrap">إضافة صور</label>
+          <button id="close-image" type="button" class="btn-secondary">إغلاق الصورة</button>
+        </div>
+
+        <!-- The images in the batch. Hidden while there is only one, because a
+             strip of one is a row of furniture that explains nothing. -->
+        <div id="filmstrip-wrap" hidden class="filmstrip-wrap">
+          <ul id="filmstrip" class="filmstrip" role="list" aria-label="الصور"></ul>
+          <div class="flex shrink-0 items-center gap-2">
+            <button id="batch-detect" type="button" class="btn-ghost whitespace-nowrap text-xs">كشف الوجوه في الكل</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <!-- Canvas. Owns the viewport and its own zoom, so the page itself
+               stops scrolling while an image is open. -->
+          <section class="stage-col" aria-label="محرّر الصور">
+            <div id="stage" class="stage">
+              <div id="stage-inner" class="stage-inner">
+                <!-- Redacted pixels. Never receives pointer events. -->
+                <canvas id="preview" width="16" height="16"></canvas>
+                <!-- The untouched original, revealed by the wipe. A third
+                     canvas rather than a re-render, so dragging the divider
+                     costs nothing and the redacted pixels are never
+                     recomputed just to look at them. -->
+                <canvas id="compare" width="16" height="16" hidden></canvas>
+                <!-- Handles and outlines. Never exported, so a handle can never
+                     be baked into somebody's published file. -->
+                <canvas id="overlay" width="16" height="16" aria-label="المناطق المحجوبة. اسحب لرسم مربع؛ واستخدم قائمة المناطق بالأسفل لتحديد إحداها أو حذفها." role="application"></canvas>
+              </div>
+
+              <!-- Download progress. Overlaid on the canvas rather than written
+                   into a status line, because 13.6 MiB arriving as one sentence
+                   whose number changes reads as a hung tab. -->
+              <div id="loader" hidden class="loader">
+                <div class="loader-card">
+                  <p id="loader-phase" class="text-sm font-semibold"></p>
+                  <div class="progress mt-3" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="loader-track">
+                    <div id="loader-bar" class="progress-bar"></div>
+                  </div>
+                  <p id="loader-detail" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                  <p id="loader-note" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+                  <button id="loader-cancel" type="button" class="btn-ghost mt-3 w-full text-xs">إلغاء</button>
+                </div>
+              </div>
+              <div id="compare-divider" hidden class="compare-divider">
+                <span class="compare-grip" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <p id="status" role="status" aria-live="polite" class="mt-2 text-sm"></p>
+            <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">اسحب فوق الصورة لرسم مربع. انقر على مربع لتحديده، واسحب زواياه لتغيير حجمه، واضغط Delete لحذفه. مفاتيح الأسهم تحرّك التحديد قليلاً.</p>
+          </section>
+
+          <!-- Tool palette -->
+          <aside class="palette">
+            <div class="tablist" role="tablist" aria-label="المناطق المحجوبة. اسحب لرسم مربع؛ واستخدم قائمة المناطق بالأسفل لتحديد إحداها أو حذفها.">
+              <button class="tab" data-tab="draw" role="tab" aria-selected="true" type="button">ارسم</button>
+              <button class="tab" data-tab="style" role="tab" aria-selected="false" tabindex="-1" type="button">النمط</button>
+              <button class="tab" data-tab="detect" role="tab" aria-selected="false" tabindex="-1" type="button">كشف</button>
+              <button class="tab" data-tab="meta" role="tab" aria-selected="false" tabindex="-1" type="button">معلومات</button>
+              <button class="tab" data-tab="save" role="tab" aria-selected="false" tabindex="-1" type="button">حفظ</button>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <!-- ----------------------------- Draw ---------------------------- -->
+            <div data-panel="draw" class="panel">
+              <div class="card">
+                <h2 class="text-sm font-bold">الشكل</h2>
+                <div class="mt-3 grid grid-cols-3 gap-2">
+                  <button type="button" class="toggle px-2 text-xs" data-tool="rect" aria-pressed="true">مستطيل</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="ellipse" aria-pressed="false">بيضاوي</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="lasso" aria-pressed="false">لاسو</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="polygon" aria-pressed="false">مضلّع</button>
+                  <button type="button" class="toggle px-2 text-xs" data-tool="brush" aria-pressed="false">فرشاة</button>
+                </div>
+                <button id="whole-image" type="button" class="btn-secondary mt-2 w-full text-xs">الصورة كاملة</button>
+                <p id="tool-hint" class="mt-2 text-xs text-ink-500 dark:text-ink-400"></p>
+
+                <div id="brush-row" class="mt-4" hidden>
+                  <label class="field-label" for="brush-size">
+                    حجم الفرشاة
+                    <span id="brush-label" class="field-value"></span>
+                  </label>
+                  <input id="brush-size" class="range" type="range" min="4" max="120" step="1" />
+                </div>
+              </div>
+              <div class="card">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h2 class="text-sm font-bold">المناطق</h2>
+                  <span id="region-count" class="field-value"></span>
+                </div>
+                <p id="region-empty" class="mt-2 text-xs text-ink-500 dark:text-ink-400">لا توجد مناطق بعد. اسحب فوق الصورة لرسم واحدة، أو اكتشف الوجوه تلقائياً.</p>
+                <ul id="region-list" class="mt-3 grid gap-1.5" role="list"></ul>
+                <button id="duplicate" type="button" class="btn-ghost mt-2 w-full text-xs">تكرار المنطقة</button>
+                <button id="snap-text" type="button" class="btn-ghost mt-1 w-full text-xs">محاذاة مع النص تحتها</button>
+                <button id="keep-face" type="button" class="btn-secondary mt-2 w-full text-xs">إبقاء / تغطية</button>
+                <button id="select-all" type="button" class="btn-ghost mt-2 w-full text-xs">تحديد الكل</button>
+              </div>
+            </div>
+
+            <!-- ---------------------------- Style ---------------------------- -->
+            <div data-panel="style" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">أسلوب الحجب</h2>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <button type="button" class="toggle" data-style="bar" aria-pressed="false">شريط أسود</button>
+                  <button type="button" class="toggle" data-style="blur" aria-pressed="false">تمويه</button>
+                  <button type="button" class="toggle" data-style="pixelate" aria-pressed="false">تبكسل</button>
+                  <button type="button" class="toggle" data-style="fill" aria-pressed="false">تعبئة صلبة</button>
+                </div>
+                <details class="why mt-2">
+                  <summary>لماذا؟</summary>
+                  <p>الشريط الأسود والتعبئة الصلبة يمحوان البكسلات التي تحتهما. أما التمويه والتبكسل فيخفيانها فقط — وهذا يكفي للوجوه على وسائل التواصل، لا لرقم حساب مصرفي.</p>
+                </details>
+
+                <div id="preset-row" class="mt-4">
+                  <span class="field-label">قوة الطمس</span>
+                  <div class="mt-1.5 grid grid-cols-3 gap-2">
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="light" aria-pressed="false">خفيف</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="strong" aria-pressed="false">قوي</button>
+                    <button type="button" class="toggle px-1 text-[11px]" data-preset="max" aria-pressed="false">غير قابل للتعرف</button>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="strength">
+                    الشدّة
+                    <span id="strength-label" class="field-value"></span>
+                  </label>
+                  <input id="strength" class="range" type="range" min="0" max="100" step="1" />
+                </div>
+
+                <div id="fill-colour-row" class="mt-4" hidden>
+                  <label class="field-label" for="fill-colour">لون التعبئة</label>
+                  <input id="fill-colour" type="color" class="colour-input mt-1" value="#000000" />
+                  <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">أي لون يُتلف البكسلات بالقدر نفسه. الأبيض يبدو فجوة مقصودة في مستند؛ والأسود يبدو حجبًا.</p>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="feather">
+                    نعومة الحافة
+                    <span id="feather-label" class="field-value"></span>
+                  </label>
+                  <input id="feather" class="range" type="range" min="0" max="35" step="1" />
+                  <details class="why mt-2">
+                    <summary>لماذا؟</summary>
+                    <p>يمتد التلاشي إلى الخارج فقط، لذا تبقى المنطقة التي رسمتها مغطاة بالكامل دائمًا.</p>
+                  </details>
+                </div>
+
+                <div class="mt-4">
+                  <label class="field-label" for="pad">
+                    الهامش
+                    <span id="pad-label" class="field-value"></span>
+                  </label>
+                  <input id="pad" class="range" type="range" min="0" max="60" step="1" />
+                  <details class="why mt-2">
+                    <summary>لماذا؟</summary>
+                    <p>يوسّع كل منطقة. الصِغر هو الاتجاه الخطر: الحرف المقصوص يترك أثرًا جزئيًا.</p>
+                  </details>
+                </div>
+
+                <label class="check mt-4 text-xs">
+                  <input id="invert" type="checkbox" />
+                  <span>طمس كل شيء عدا المناطق</span>
+                </label>
+                <p id="invert-warn" hidden class="note mt-2">معكوس: المناطق هي الجزء الوحيد الظاهر. المنطقة في المكان الخطأ تكشف الآن بدل أن تغطي.</p>
+                <button id="apply-all" type="button" class="btn-secondary mt-3 w-full text-xs">تطبيق هذا النمط على كل المناطق</button>
+                <button id="clear" type="button" class="btn-ghost mt-2 w-full">حذف كل المناطق</button>
+              </div>
+            </div>
+            <!-- ---------------------------- Detect --------------------------- -->
+            <div data-panel="detect" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">العثور على الوجوه تلقائياً</h2>
+                <details class="why mt-2">
+                  <summary>لماذا؟</summary>
+                  <p>يشغّل نموذجاً صغيراً للتعرّف على الوجوه داخل هذه التبويبة. وهو اختياري — إذ يمكنك رسم المربعات يدوياً دون تنزيل أي شيء على الإطلاق.</p>
+                </details>
+                <button id="detect" type="button" class="btn-primary mt-3 w-full">اكتشاف الوجوه</button>
+                <label class="check mt-2 text-xs">
+                  <input id="auto-blur" type="checkbox" />
+                  <span>طمس الوجوه تلقائيًا عند فتح صورة</span>
+                </label>
+                <div class="mt-4">
+                  <label class="field-label" for="threshold">
+                    درجة الثقة
+                    <span id="threshold-label" class="field-value"></span>
+                  </label>
+                  <input id="threshold" class="range" type="range" min="20" max="95" step="1" />
+                  <details class="why mt-2">
+                    <summary>لماذا؟</summary>
+                    <p>اخفضها لالتقاط الوجوه الصغيرة أو المُدارة جانباً وسط الحشد. وارفعها إذا كان النموذج يرسم مربعات حول أشياء ليست أشخاصاً.</p>
+                  </details>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">البحث عن النصوص واللوحات</h2>
+                <details class="why mt-2">
+                  <summary>لماذا؟</summary>
+                  <p>يبحث عن مجموعات كثيفة من الخطوط — الأسطر المطبوعة ولوحات المركبات. لا يقرأ شيئًا ولا يُنزّل شيئًا.</p>
+                </details>
+                <button id="find-text" type="button" class="btn-secondary mt-3 w-full">اقتراح مناطق</button>
+                <div class="mt-4">
+                  <label class="field-label" for="find-sensitivity">
+                    الحساسية
+                    <span id="find-sensitivity-label" class="field-value"></span>
+                  </label>
+                  <input id="find-sensitivity" class="range" type="range" min="50" max="250" step="5" />
+                </div>
+                <p class="note mt-3">هذه تخمينات وليست قراءة. تحقق من كل واحدة قبل الحفظ — فهي لا تميّز رقم حساب عن عنوان.</p>
+              </div>
+            </div>
+
+            <!-- --------------------------- Metadata -------------------------- -->
+            <div data-panel="meta" class="panel" hidden>
+              <div id="metadata" class="card" data-severity="none">
+                <h2 class="metadata-head text-sm font-bold">ما الذي يحمله هذا الملف</h2>
+                <p id="metadata-summary" class="mt-2 text-xs text-ink-600 dark:text-ink-300"></p>
+                <ul id="metadata-list" class="mt-2" role="list"></ul>
+                <p class="mt-3 text-xs text-ink-500 dark:text-ink-400">كل ما هو مذكور هنا يُزال من الملف الذي تنزّله. أما الأصل الموجود على قرصك فلا يُمسّ.</p>
+              </div>
+            </div>
+
+            <!-- ----------------------------- Save ---------------------------- -->
+            <div data-panel="save" class="panel" hidden>
+              <div class="card">
+                <h2 class="text-sm font-bold">التحضير لـ</h2>
+                <select id="platform" class="select mt-2">
+                  <option value="">اختر وجهة…</option>
+                </select>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">حفظ النتيجة</h2>
+                <div class="mt-3">
+                  <label class="field-label" for="format">الصيغة</label>
+                  <select id="format" class="select mt-1">
+                    <option value="png">PNG — بلا فقدان، الأفضل للقطات الشاشة</option>
+                    <option value="jpeg">JPEG — أصغر حجماً، الأفضل للصور</option>
+                    <option value="webp">WebP — الأصغر على الإطلاق</option>
+                  </select>
+                </div>
+                <p id="format-warning" hidden class="note mt-3">يعيد JPEG وWebP ضغط الصورة كاملة، ما يترك تموّجًا حول الحواف الحادة. PNG هو الخيار الآمن عندما يجب أن يصمد الشريط.</p>
+                <div class="mt-3">
+                  <label class="field-label" for="resize">تصغير عند الحفظ</label>
+                  <select id="resize" class="select mt-1">
+                    <option value="0">الحجم الكامل</option>
+                    <option value="2048">2048 px</option>
+                    <option value="1600">1600 px</option>
+                    <option value="1080">1080 px</option>
+                    <option value="720">720 px</option>
+                  </select>
+                  <details class="why mt-2">
+                    <summary>لماذا؟</summary>
+                    <p>الملف الأصغر يحمل أقل مما نجا من الطمس. لا يُصلح حجبًا ضعيفًا، لكنه يتخلّص من تفاصيل ينطلق منها المهاجم.</p>
+                  </details>
+                </div>
+                <div id="quality-row" class="mt-3" hidden>
+                  <label class="field-label" for="quality">
+                    الجودة
+                    <span id="quality-label" class="field-value"></span>
+                  </label>
+                  <input id="quality" class="range" type="range" min="40" max="100" step="1" />
+                </div>
+                <details class="why mt-2">
+                  <summary>لماذا؟</summary>
+                  <p>يُعاد ترميز الملف المحفوظ انطلاقاً من البكسلات، ولذلك تختفي منه بيانات EXIF وGPS وكل حقول البيانات الوصفية الأخرى.</p>
+                </details>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">تحقّق من النتيجة</h2>
+                <details class="why mt-2">
+                  <summary>لماذا؟</summary>
+                  <p>يقيس ما تبقّى فعليًا داخل كل منطقة من الصورة النهائية، بدل الافتراض بأن العملية جرت.</p>
+                </details>
+                <button id="proof" type="button" class="btn-secondary mt-3 w-full">تحقّق</button>
+                <button id="attack" type="button" class="btn-ghost mt-2 w-full text-xs">اعرض ما تبقّى</button>
+                <ul id="proof-list" class="mt-3 grid gap-1.5" role="list"></ul>
+              </div>
+
+              <div class="card">
+                <h2 class="text-sm font-bold">قبل النشر</h2>
+                <p class="mt-2 text-xs text-ink-600 dark:text-ink-300">الوجه المطموس بجوار بطاقة اسم ما زال يحدّد صاحبه. هذه الأشياء التسعة التي يغفل عنها الناس.</p>
+                <p id="list-faces" class="mt-2 font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <p id="list-meta" class="font-mono text-xs tabular-nums text-ink-500 dark:text-ink-400"></p>
+                <ul id="checklist" class="mt-3 grid gap-1" role="list">
+                  <li><label class="check text-xs"><input type="checkbox" /><span>أرقام المنازل ولافتات الشوارع</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>لوحات المركبات</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>بطاقات الأسماء والشارات والزي</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>شعارات المدارس وصور الفصول</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>الشاشات وأجهزة العرض والهواتف الظاهرة</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>الباركود ورموز QR والتذاكر</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>البطاقات والمستندات وأرقام الحسابات</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>الأوشام والعلامات المميزة</span></label></li>
+                  <li><label class="check text-xs"><input type="checkbox" /><span>الانعكاسات في النوافذ والمرايا والنظارات</span></label></li>
+                </ul>
+              </div>
+
+              <div id="batch-card" hidden class="card">
+                <h2 class="text-sm font-bold">الصور</h2>
+                <details class="why mt-2">
+                  <summary>لماذا؟</summary>
+                  <p>كل صورة تحتفظ بمناطقها الخاصة. يعمل الكشف وأدوات النمط على الصورة التي تنظر إليها.</p>
+                </details>
+                <button id="batch-zip" type="button" class="btn-secondary mt-3 w-full">تنزيل الكل كملف ZIP</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- What a lossy redaction leaves behind, shown rather than asserted. -->
+        <div id="attack-panel" hidden class="attack-panel">
+          <div class="attack-card">
+            <h2 class="text-sm font-bold">ما تبقّى من هذا الحجب</h2>
+            <canvas id="attack-canvas" class="attack-canvas mt-3"></canvas>
+            <p id="attack-note" class="mt-3 text-xs text-ink-600 dark:text-ink-300"></p>
+            <button id="attack-close" type="button" class="btn-secondary mt-3 w-full">إغلاق</button>
+          </div>
+        </div>
+
+        <!-- Export, pinned. The lossy-region warning rides with it, so the one
+             caveat that matters can never be scrolled out of sight. -->
+        <div class="export-bar">
+          <p id="safety-note" hidden class="note m-0 flex-1"></p>
+          <button id="export" type="button" class="btn-primary shrink-0">تنزيل الصورة المحجوبة</button>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>كيفية الاستخدام</h2>
+        <ol class="mt-3 grid gap-3" role="list">
+          <li class="card"><strong>١. افتح صورتك</strong><br />أفلتها هنا، أو اخترها من جهازك، أو الصق لقطة شاشة بـ Ctrl+V. تُقرأ مباشرةً في هذه التبويبة.</li>
+          <li class="card"><strong>٢. غطِّ ما يهم</strong><br />اضغط «اكتشاف الوجوه» للعثور على الأشخاص تلقائياً، واسحب فوق الصورة لتغطية ما لا سبيل للنموذج إلى معرفته — بطاقة اسم، أو عنوان، أو لوحة سيارة.</li>
+          <li class="card"><strong>٣. اختر الأسلوب بصدق</strong><br />التمويه أرفق بالعين. أما الشريط الأسود فهو الخيار الوحيد الذي يمحو فعلاً ما كان تحته. وللمستندات، اختر الشريط.</li>
+          <li class="card"><strong>٤. نزّل الصورة</strong><br />يُعاد بناء الملف من البكسلات، فيصبح الحجب جزءاً منه وتختفي البيانات الوصفية. ولا يُعدَّل ملفك الأصلي أبداً.</li>
+        </ol>
+
+        <h2>أي الأساليب يدمّر البيانات فعلاً</h2>
+        <p class="mt-3">هذه الخيارات الأربعة ليست أربع نكهات للشيء نفسه. اثنان منها يمحوان البكسلات التي تحتهما واثنان يخفيانها فحسب، وهذا الفارق هو ما يقرّر ما إذا كان ملفك صالحاً للنشر بأمان.</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-start text-sm">
+            <caption class="sr-only">مقارنة أساليب الحجب من حيث إمكانية عكسها</caption>
+            <thead>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">الأسلوب</th>
+                <th scope="col" class="py-2 pe-4 text-start font-semibold">هل يمكن عكسه؟</th>
+                <th scope="col" class="py-2 text-start font-semibold">لماذا</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">شريط أسود</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">لا — البيانات زالت</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">يُستبدل كل بكسل في المنطقة بقيمة ثابتة واحدة. والقيمة الأصلية لا تُضعَّف ولا تُنشر، بل ببساطة لم تعد موجودة في الملف.</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">تعبئة صلبة</th>
+                <td class="py-2 pe-4 font-semibold text-veil-700 dark:text-veil-300">لا — البيانات زالت</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">مطابق للشريط الأسود، لكن باللون الذي تختاره. تُكتب القيم السفلية فوقها، ولا تُمزج بها.</td>
+              </tr>
+              <tr class="border-b border-ink-200 dark:border-ink-800">
+                <th scope="row" class="py-2 pe-4 text-start font-medium">تبكسل</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">جزئياً — تبقى بيانات</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">يصير كل مربع متوسط قيمه. التفاصيل داخل المربع تُدمَّر، لكن شبكة المتوسطات تبقى صورة منخفضة الدقة جداً لما كان هناك — وهكذا بالضبط أُعيدت قراءة نصوص مبكسلة مراراً.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-2 pe-4 text-start font-medium">تمويه</th>
+                <td class="py-2 pe-4 font-semibold text-amber-700 dark:text-amber-300">جزئياً — تبقى بيانات</td>
+                <td class="py-2 text-ink-700 dark:text-ink-300">التمويه عملية التفاف رياضي، وعمليات الالتفاف يمكن عكسها من حيث المبدأ. التمويه الشديد يجعل ذلك غير عملي لا مستحيلاً، ولهذا تضبط هذه الأداة نصف القطر تبعاً لحجم المنطقة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>لماذا يعمل هذا داخل متصفحك</h2>
+        <p class="mt-3">في أي أداة حجب عبر الإنترنت مشكلة بيّنة: لكي تستخدمها عليك أن ترفع الصورة نفسها التي تحاول إبقاءها خاصة. فيستقر الملف على خادم أحدهم، ويمرّ بسجلات أحدهم، ويُنسخ احتياطياً في مكان لا تراه.</p>
+        <p class="mt-3">هذه الأداة لا خادم لها أصلاً لترفع إليه شيئاً. الصفحة ساكنة، ونموذج اكتشاف الوجوه ملف ينزّله متصفحك ويشغّله محلياً، وكل بكسل يبقى في هذه التبويبة. حمّل الصفحة مرة واحدة ثم اقطع اتصالك تماماً — ستظل تعمل.</p>
+      </section>
+
+      <!-- Internal links: the four landing-page families -->
+      <section class="mx-auto mt-16 max-w-5xl">
+        <h2 class="text-xl font-bold">كل الأدوات</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./blur-faces/">طمس الوجوه</a>
+          <a class="badge" href="./pixelate-faces/">تبكسل الوجوه</a>
+          <a class="badge" href="./black-bar-redaction/">الحجب بالشريط الأسود</a>
+          <a class="badge" href="./redact-screenshot/">حجب لقطة شاشة</a>
+          <a class="badge" href="./remove-exif-gps-data/">إزالة EXIF وGPS</a>
+          <a class="badge" href="./blur-license-plate/">طمس لوحة سيارة</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">طمس الوجوه في نوع معيّن من الصور</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./blur-faces-in-group-photo/">الصور الجماعية</a>
+          <a class="badge" href="./blur-faces-in-class-photo/">صور الفصول الدراسية</a>
+          <a class="badge" href="./blur-faces-in-crowd-photo/">الحشود</a>
+          <a class="badge" href="./blur-faces-in-protest-photo/">صور الاحتجاجات</a>
+          <a class="badge" href="./blur-child-face-in-photo/">وجه طفل</a>
+          <a class="badge" href="./blur-faces-in-wedding-photo/">صور الأعراس</a>
+          <a class="badge" href="./blur-bystanders-in-travel-photo/">صور السفر</a>
+          <a class="badge" href="./blur-faces-in-cctv-screenshot/">لقطات كاميرات المراقبة</a>
+          <a class="badge" href="./blur-faces-in-street-photo/">تصوير الشوارع</a>
+          <a class="badge" href="./blur-faces-in-party-photo/">صور الحفلات</a>
+          <a class="badge" href="./blur-faces-in-team-photo/">صور فرق العمل</a>
+          <a class="badge" href="./blur-faces-in-school-trip-photo/">صور الرحلات المدرسية</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">حجب نوع معيّن من المستندات</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./redact-bank-statement/">كشف حساب مصرفي</a>
+          <a class="badge" href="./redact-passport-scan/">نسخة ممسوحة من جواز سفر</a>
+          <a class="badge" href="./redact-drivers-license/">رخصة قيادة</a>
+          <a class="badge" href="./redact-id-card/">بطاقة هوية</a>
+          <a class="badge" href="./redact-medical-record/">سجل طبي</a>
+          <a class="badge" href="./redact-invoice/">فاتورة</a>
+          <a class="badge" href="./redact-payslip/">قسيمة راتب</a>
+          <a class="badge" href="./redact-utility-bill/">فاتورة خدمات</a>
+          <a class="badge" href="./redact-lease-agreement/">عقد إيجار</a>
+          <a class="badge" href="./redact-tax-return/">إقرار ضريبي</a>
+          <a class="badge" href="./redact-resume-cv/">السيرة الذاتية</a>
+          <a class="badge" href="./redact-insurance-document/">مستند تأمين</a>
+        </ul>
+
+        <h2 class="mt-10 text-xl font-bold">تجهيز صورة لمنصّة معيّنة</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <a class="badge" href="./blur-faces-for-instagram/">Instagram</a>
+          <a class="badge" href="./blur-faces-for-facebook/">Facebook</a>
+          <a class="badge" href="./blur-faces-for-x-twitter/">X (Twitter)</a>
+          <a class="badge" href="./blur-faces-for-linkedin/">LinkedIn</a>
+          <a class="badge" href="./blur-faces-in-youtube-thumbnail/">صور YouTube المصغّرة</a>
+          <a class="badge" href="./blur-faces-for-tiktok/">TikTok</a>
+          <a class="badge" href="./blur-faces-for-reddit/">Reddit</a>
+          <a class="badge" href="./blur-faces-for-whatsapp/">WhatsApp</a>
+        </ul>
+      </section>
+
+      <section class="prose-block mx-auto mt-16 max-w-3xl">
+        <h2>الأسئلة الشائعة</h2>
+        <div class="mt-3 space-y-2">
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              هل تُرفع صورتي إلى أي مكان؟
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">لا. الصفحة ملفات ساكنة لا يقف خلفها أي خادم قادر على استقبال رفع. متصفحك هو الذي يفتح صورتك، ويحرّرها في الذاكرة، ويحفظها مجدداً على جهازك. ويمكنك التأكد بنفسك: حمّل الصفحة، ثم اقطع الإنترنت، ثم استخدم الأداة كالمعتاد.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              هل يمكن استرجاع وجه مموّه أو مبكسل؟
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">أحياناً نعم — ولهذا تقولها هذه الأداة صراحةً. التمويه عملية رياضية يمكن عكسها من حيث المبدأ، والمنطقة المبكسلة تظل صورة منخفضة الدقة لما كان تحتها. أما ما يجب ألّا يكون قابلاً للاسترجاع حقاً، كرقم حساب أو وجه في سياق حسّاس، فاستخدم له الشريط الأسود الذي يستبدل البكسلات بالكامل.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              ما البيانات الوصفية التي تُزال؟
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">كلها. يُعاد ترميز الملف المنزَّل انطلاقاً من البكسلات الخام، ولذلك تغيب عن النتيجة إحداثيات GPS والتاريخ وماركة كاميرتك وطرازها ورقمها التسلسلي وبرنامج التحرير وحقول المؤلف وكتل بيانات الشركة المصنّعة. واللوحة على اليمين تسرد ما عُثر عليه في ملفك قبل إزالته.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              لماذا يحتاج اكتشاف الوجوه إلى تنزيل؟
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">لأن الاكتشاف يجري على جهازك لا على خادم، ولذلك يحتاج جهازك إلى النموذج. هو تنزيل لمرة واحدة يبقى بعدها في ذاكرة المتصفح المؤقتة، وهو اختياري تماماً: فرسم المربعات يدوياً وإزالة البيانات الوصفية يعملان دون تنزيل أي شيء.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              هل سيعثر على كل وجه؟
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">لا يفعل ذلك أي نموذج تلقائي. هو موثوق مع الوجوه الكبيرة نسبياً والمواجهة تقريباً، ويتعثّر مع الوجوه الصغيرة جداً وسط الحشود، ومع المُدِيرين ظهورهم، ومع التمويه الناتج عن الحركة الشديدة. راجع النتيجة بنفسك دائماً وأضف مربعات يدوياً حيثما فاته شيء — فهذه المراجعة هي الجزء المهم.</p>
+          </details>
+          <details class="card">
+            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+              هل يعمل على هاتفي؟
+            </summary>
+            <p class="border-t border-ink-200 px-4 py-3 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">نعم. الحجب اليدوي وإزالة البيانات الوصفية خفيفان بما يكفي لأي هاتف حديث. أما الاكتشاف التلقائي فيطلب تنزيلاً أكبر لمرة واحدة، لذا قد تفضّل على باقة بيانات محدودة أن تنجز هذا الجزء عبر الواي فاي، أو أن تتخطاه وترسم المربعات بنفسك.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900">
+      <div class="mx-auto max-w-content px-4 py-10 sm:px-6">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="text-sm font-bold">Face Blur &amp; Redaction Studio</p>
+            <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">صورك لا تُرفع أبداً. لا يملك هذا الموقع نظام حسابات ولا تخزيناً للصور.</p>
+            <p class="mt-3 flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400">
+              <span data-storage-state>تُحفظ الإعدادات على هذا الجهاز</span>
+            </p>
+            <button type="button" class="btn-ghost mt-2 px-2 py-1 text-xs" data-reset-storage>مسح الإعدادات المحفوظة</button>
+          </div>
+          <nav aria-labelledby="foot-tools">
+            <p class="text-sm font-bold" id="foot-tools">الأدوات</p>
+            <ul class="mt-2 space-y-1.5 text-sm" role="list">
+              <li><a class="link" href="./blur-faces/">طمس الوجوه</a></li>
+              <li><a class="link" href="./pixelate-faces/">تبكسل الوجوه</a></li>
+              <li><a class="link" href="./black-bar-redaction/">الحجب بالشريط الأسود</a></li>
+              <li><a class="link" href="./redact-screenshot/">حجب لقطة شاشة</a></li>
+              <li><a class="link" href="./remove-exif-gps-data/">إزالة EXIF وGPS</a></li>
+              <li><a class="link" href="./blur-license-plate/">طمس لوحة سيارة</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="foot-langs">
+            <p class="text-sm font-bold" id="foot-langs">اللغات</p>
+            <ul class="mt-2 grid grid-cols-2 gap-1.5 text-sm" role="list">
+              <li><a class="link" href="../" hreflang="en" lang="en" >English</a></li>
+              <li><a class="link" href="../es/" hreflang="es" lang="es" >Español</a></li>
+              <li><a class="link" href="../pt/" hreflang="pt" lang="pt" >Português</a></li>
+              <li><a class="link" href="../fr/" hreflang="fr" lang="fr" >Français</a></li>
+              <li><a class="link" href="../hi/" hreflang="hi" lang="hi" >हिन्दी</a></li>
+              <li><a class="link" href="../id/" hreflang="id" lang="id" >Bahasa Indonesia</a></li>
+              <li><a class="font-semibold" href="../ar/" hreflang="ar" lang="ar" aria-current="page" >العربية</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="foot-legal">
+            <p class="text-sm font-bold" id="foot-legal">حول الموقع والشؤون القانونية</p>
+            <ul class="mt-2 space-y-1.5 text-sm" role="list">
+              <li><a class="link" href="./privacy/">الخصوصية</a></li>
+              <li><a class="link" href="./terms/">الشروط</a></li>
+              <li><a class="link" href="./about/">حول الموقع</a></li>
+              <li><a class="link" href="./contact/">اتصل بنا</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="mt-8 border-t border-ink-200 pt-6 dark:border-ink-800">
+          <p class="text-xs text-ink-500 dark:text-ink-400">يُقدَّم كما هو دون أي ضمان. راجع كل عملية حجب بنفسك قبل النشر — فأنت المسؤول عما تشاركه.</p>
+          <!-- Rendered with the build year, then re-rendered by chrome.js with
+               the browser's current year, so a page cached across New Year's
+               Eve never shows a stale copyright. -->
+          <p class="mt-2 text-xs text-ink-500 dark:text-ink-400" data-copyright>© 2026 Face Blur &amp; Redaction Studio</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="application/json" id="i18n-dict">{"app.name":"Face Blur & Redaction Studio","app.shortName":"Face Blur","app.tagline":"طمّس الوجوه واحجب المستندات دون رفع أي شيء","app.badgeOffline":"يعمل دون اتصال","app.badgeNoUpload":"لا يُرفع أي شيء","app.badgeFree":"مجاني وبلا تسجيل","app.canvasHint":"اسحب فوق الصورة لرسم مربع. انقر على مربع لتحديده، واسحب زواياه لتغيير حجمه، واضغط Delete لحذفه. مفاتيح الأسهم تحرّك التحديد قليلاً.","a11y.skip":"انتقل إلى الأداة","a11y.canvas":"محرّر الصور","a11y.overlay":"المناطق المحجوبة. اسحب لرسم مربع؛ واستخدم قائمة المناطق بالأسفل لتحديد إحداها أو حذفها.","a11y.removeRegion":"حذف المنطقة {n}","a11y.langPicker":"اختيار اللغة","a11y.theme":"التبديل بين الفاتح والداكن","a11y.breadcrumb":"مسار التنقل","common.faq":"الأسئلة الشائعة","common.reset":"مسح الإعدادات المحفوظة","common.saved":"تُحفظ الإعدادات على هذا الجهاز","common.notSaved":"لن تبقى الإعدادات محفوظة في هذا المتصفح","pick.heading":"أفلت هنا صورة أو لقطة شاشة","pick.hint":"يمكنك أيضاً اللصق من الحافظة بـ Ctrl+V، وهي عادةً أسرع طريقة لحجب لقطة شاشة.","pick.button":"اختر صورة","pick.privacy":"يُفتح الملف مباشرةً في هذه التبويبة. بلا رفع، وبلا خادم، وبلا حساب.","pick.replaceHint":"العمل جارٍ على صورة. أفلت صورة أخرى لاستبدالها.","pick.replaceButton":"استبدال الصورة","det.heading":"العثور على الوجوه تلقائياً","det.explain":"يشغّل نموذجاً صغيراً للتعرّف على الوجوه داخل هذه التبويبة. وهو اختياري — إذ يمكنك رسم المربعات يدوياً دون تنزيل أي شيء على الإطلاق.","det.button":"اكتشاف الوجوه","det.threshold":"درجة الثقة","det.thresholdLabel":"{value}","det.thresholdHint":"اخفضها لالتقاط الوجوه الصغيرة أو المُدارة جانباً وسط الحشد. وارفعها إذا كان النموذج يرسم مربعات حول أشياء ليست أشخاصاً.","det.consent":"يحتاج اكتشاف الوجوه إلى تنزيل لمرة واحدة بحجم {size} تقريباً، يبقى بعدها على هذا الجهاز. لا يُرفع أي شيء. هل نتابع؟","det.loading":"جارٍ بدء نموذج اكتشاف الوجوه…","det.downloading":"جارٍ تنزيل النموذج… {percent}%","det.found":{"zero":"لم يُعثر على أي وجه.","one":"عُثر على وجه واحد.","two":"عُثر على وجهين.","few":"عُثر على {count} وجوه.","many":"عُثر على {count} وجهاً.","other":"عُثر على {count} وجه."},"det.none":"لم يُعثر على أي وجه. جرّب خفض درجة الثقة، أو ارسم المربعات يدوياً.","redact.heading":"أسلوب الحجب","redact.style.bar":"شريط أسود","redact.style.blur":"تمويه","redact.style.pixelate":"تبكسل","redact.style.fill":"تعبئة صلبة","redact.safetyExplain":"الشريط الأسود والتعبئة الصلبة يمحوان البكسلات التي تحتهما. أما التمويه والتبكسل فيخفيانها فقط — وهذا يكفي للوجوه على وسائل التواصل، لا لرقم حساب مصرفي.","redact.strength":"الشدّة","redact.clearAll":"حذف كل المناطق","redact.blocksLabel":"{count} مربعاً","redact.radiusLabel":"نصف قطر {px} بكسل","redact.noStrength":"غير قابل للضبط","out.heading":"حفظ النتيجة","out.format":"الصيغة","out.formatPng":"PNG — بلا فقدان، الأفضل للقطات الشاشة","out.formatJpeg":"JPEG — أصغر حجماً، الأفضل للصور","out.formatWebp":"WebP — الأصغر على الإطلاق","out.quality":"الجودة","out.button":"تنزيل الصورة المحجوبة","out.note":"يُعاد ترميز الملف المحفوظ انطلاقاً من البكسلات، ولذلك تختفي منه بيانات EXIF وGPS وكل حقول البيانات الوصفية الأخرى.","out.loaded":"تم تحميل {name} — {dims}، {size}.","out.rendering":"جارٍ المعالجة بالدقة الكاملة…","out.saved":"تم الحفظ. {size}.","out.regionsHeading":"المناطق","out.regionsEmpty":"لا توجد مناطق بعد. اسحب فوق الصورة لرسم واحدة، أو اكتشف الوجوه تلقائياً.","out.regionCount":{"zero":"لا مناطق","one":"منطقة واحدة","two":"منطقتان","few":"{count} مناطق","many":"{count} منطقة","other":"{count} منطقة"},"out.regionFace":"وجه {n} — {style}","out.regionManual":"منطقة {n} — {style}","exif.heading":"ما الذي يحمله هذا الملف","exif.strippedNote":"كل ما هو مذكور هنا يُزال من الملف الذي تنزّله. أما الأصل الموجود على قرصك فلا يُمسّ.","exif.none":"لم يُعثر في هذا الملف على أي بيانات وصفية تخص الكاميرا أو الموقع أو الهوية.","exif.found":{"zero":"لم يُعثر على أي بيانات وصفية في هذا الملف.","one":"عُثر على عنصر واحد من البيانات الوصفية في هذا الملف.","two":"عُثر على عنصرين من البيانات الوصفية في هذا الملف.","few":"عُثر على {count} عناصر من البيانات الوصفية في هذا الملف.","many":"عُثر على {count} عنصراً من البيانات الوصفية في هذا الملف.","other":"عُثر على {count} عنصر من البيانات الوصفية في هذا الملف."},"exif.viewOnMap":"شاهد هذا الموضع على الخريطة","exif.gps":"إحداثيات GPS","exif.altitude":"الارتفاع","exif.taken":"تاريخ التقاط الصورة","exif.camera":"الكاميرا","exif.serial":"الرقم التسلسلي للكاميرا","exif.owner":"المالك أو المؤلف","exif.software":"البرنامج","exif.uniqueId":"معرّف الصورة","exif.makerNote":"كتلة بيانات الشركة المصنّعة","exif.xmp":"بيانات XMP الوصفية","exif.textChunks":"كتل نصية مضمّنة","err.notAnImage":"هذا الملف ليس صورة يستطيع هذا المتصفح فتحها.","err.decodeFailed":"تعذّر فتح تلك الصورة: {message}","err.detectFailed":"فشل اكتشاف الوجوه: {message}","err.exportFailed":"تعذّر حفظ الصورة: {message}","err.ineffective":{"zero":"لم تغيّر أي منطقة أي بكسل، لذلك لم يُحفظ الملف.","one":"لم تغيّر منطقة واحدة أي بكسل، لذلك لم يُحفظ الملف. حرّكها أو غيّر حجمها ثم أعد المحاولة.","two":"لم تغيّر منطقتان أي بكسل، لذلك لم يُحفظ الملف. حرّكهما أو غيّر حجمهما ثم أعد المحاولة.","few":"لم تغيّر {count} مناطق أي بكسل، لذلك لم يُحفظ الملف. حرّكها أو غيّر حجمها ثم أعد المحاولة.","many":"لم تغيّر {count} منطقة أي بكسل، لذلك لم يُحفظ الملف. حرّكها أو غيّر حجمها ثم أعد المحاولة.","other":"لم تغيّر {count} منطقة أي بكسل، لذلك لم يُحفظ الملف. حرّكها أو غيّر حجمها ثم أعد المحاولة."},"warn.allIrreversible":"كل منطقة في هذه الصورة تمحو البكسلات التي تحتها. لا يمكن عكس النتيجة.","warn.someLossy":{"zero":"لا توجد مناطق تستخدم التمويه أو التبكسل.","one":"هناك منطقة واحدة تستخدم التمويه أو التبكسل، وهما يخفيان ولا يمحوان. استخدم شريطاً أسود لكل ما يجب ألّا يكون قابلاً للاسترجاع.","two":"هناك منطقتان تستخدمان التمويه أو التبكسل، وهما يخفيان ولا يمحوان. استخدم شريطاً أسود لكل ما يجب ألّا يكون قابلاً للاسترجاع.","few":"هناك {count} مناطق تستخدم التمويه أو التبكسل، وهما يخفيان ولا يمحوان. استخدم شريطاً أسود لكل ما يجب ألّا يكون قابلاً للاسترجاع.","many":"هناك {count} منطقة تستخدم التمويه أو التبكسل، وهما يخفيان ولا يمحوان. استخدم شريطاً أسود لكل ما يجب ألّا يكون قابلاً للاسترجاع.","other":"هناك {count} منطقة تستخدم التمويه أو التبكسل، وهما يخفيان ولا يمحوان. استخدم شريطاً أسود لكل ما يجب ألّا يكون قابلاً للاسترجاع."},"warn.noRegions":"لم تُرسم أي منطقة، لذا لن يُغطّى شيء. ومع ذلك ستُزال البيانات الوصفية. هل تحفظ على أي حال؟","foot.copyright":"© {year} {name}","foot.tools":"الأدوات","foot.languages":"اللغات","foot.legalHeading":"حول الموقع والشؤون القانونية","foot.privacy":"صورك لا تُرفع أبداً. لا يملك هذا الموقع نظام حسابات ولا تخزيناً للصور.","foot.disclaimer":"يُقدَّم كما هو دون أي ضمان. راجع كل عملية حجب بنفسك قبل النشر — فأنت المسؤول عما تشاركه.","det.phaseFetch":"جارٍ تنزيل أداة الكشف","det.phasePrepare":"جارٍ تجهيز أداة الكشف","det.phaseRun":"جارٍ البحث عن وجوه","det.phaseNote":"تستغرق هذه الخطوة بضع ثوانٍ ولا تُنزّل أي شيء إضافي.","det.bytes":"{done} من {total}","det.cancel":"إلغاء","det.cancelled":"أُلغي التنزيل. لم يُحفظ أي شيء.","det.ready":"أداة الكشف موجودة بالفعل على هذا الجهاز — لا شيء للتنزيل.","redact.feather":"نعومة الحافة","redact.featherLabel":"{px} بكسل","redact.featherHint":"يمتد التلاشي إلى الخارج فقط، لذا تبقى المنطقة التي رسمتها مغطاة بالكامل دائمًا.","redact.pad":"الهامش","redact.padLabel":"{percent}%","redact.padHint":"يوسّع كل منطقة. الصِغر هو الاتجاه الخطر: الحرف المقصوص يترك أثرًا جزئيًا.","redact.applyToAll":"تطبيق هذا النمط على كل المناطق","find.heading":"البحث عن النصوص واللوحات","find.explain":"يبحث عن مجموعات كثيفة من الخطوط — الأسطر المطبوعة ولوحات المركبات. لا يقرأ شيئًا ولا يُنزّل شيئًا.","find.button":"اقتراح مناطق","find.sensitivity":"الحساسية","find.none":"لم يُعثر على ما يشبه النص. ارفع الحساسية أو ارسم المناطق يدويًا.","find.review":"هذه تخمينات وليست قراءة. تحقق من كل واحدة قبل الحفظ — فهي لا تميّز رقم حساب عن عنوان.","proof.heading":"تحقّق من النتيجة","proof.explain":"يقيس ما تبقّى فعليًا داخل كل منطقة من الصورة النهائية، بدل الافتراض بأن العملية جرت.","proof.button":"تحقّق","proof.solid":"المنطقة {n}: لون واحد صلب ومعتم تمامًا. لا شيء قابل للاسترجاع.","proof.lossy":"المنطقة {n}: تبقّى {colours} لونًا. هذا يُخفي ولا يحذف.","proof.translucent":"المنطقة {n} ليست معتمة بالكامل. لا تنشر هذا — رفع التعريض سيعيد إظهاره.","proof.allSolid":"كل منطقة تحتوي لونًا صلبًا واحدًا. لم يبقَ شيء مما تحتها.","batch.heading":"الصور","batch.add":"إضافة صور","batch.hint":"كل صورة تحتفظ بمناطقها الخاصة. يعمل الكشف وأدوات النمط على الصورة التي تنظر إليها.","batch.detectAll":"كشف الوجوه في الكل","batch.downloadAll":"تنزيل الكل كملف ZIP","batch.working":"الصورة {done} من {total}…","batch.zipped":"حُفظت {count} صورة، {size}.","batch.remove":"إزالة الصورة {n}","batch.skipped":"{count} لم تحتوِ على مناطق وحُفظت بإزالة البيانات الوصفية فقط.","out.lossyFormat":"يعيد JPEG وWebP ضغط الصورة كاملة، ما يترك تموّجًا حول الحواف الحادة. PNG هو الخيار الآمن عندما يجب أن يصمد الشريط.","out.selected":"تم تحديد {count}","redact.fillColour":"لون التعبئة","redact.fillHint":"أي لون يُتلف البكسلات بالقدر نفسه. الأبيض يبدو فجوة مقصودة في مستند؛ والأسود يبدو حجبًا.","shape.heading":"الشكل","shape.rect":"مستطيل","shape.ellipse":"بيضاوي","shape.lasso":"لاسو","shape.polygon":"مضلّع","shape.brush":"فرشاة","shape.brushSize":"حجم الفرشاة","shape.brushLabel":"{px} بكسل","shape.hintRect":"اسحب لرسم مربع.","shape.hintLasso":"ارسم حول ما تريد تغطيته ثم اترك. سيُغلق الشكل تلقائيًا.","shape.hintPolygon":"انقر على كل زاوية. انقر على النقطة الأولى مرة أخرى أو اضغط Enter للإغلاق.","shape.hintBrush":"ارسم فوق أي شيء — وشم أو شعار أو انعكاس. يعمل مع أي شكل.","shape.cancel":"اضغط Escape للتخلّص من الشكل الذي ترسمه.","common.why":"لماذا؟","compare.on":"المقارنة — اسحب للكشف. اليسار محجوب واليمين الأصل.","compare.hint":"يتوقف التحرير أثناء المقارنة، لذا يحرّك السحب الفاصل بدل الرسم.","shape.whole":"الصورة كاملة","keep.button":"إبقاء / تغطية","keep.kept":"تُرك {count} وجه ظاهرًا عن قصد.","keep.covered":"سيُغطى {count} وجه مرة أخرى.","keep.badge":"مُبقى","cover.ok":"جميع الوجوه المكتشفة ({found}) مغطاة.","cover.missing":"عُثر على {found} وجه، {covered} مغطى، {kept} مُبقى عمدًا — {missing} غير مغطى.","cover.confirm":"هل تريد الحفظ على أي حال؟","preset.heading":"قوة الطمس","preset.light":"خفيف","preset.strong":"قوي","preset.max":"غير قابل للتعرف","auto.blur":"طمس الوجوه تلقائيًا عند فتح صورة","invert.label":"طمس كل شيء عدا المناطق","invert.warn":"معكوس: المناطق هي الجزء الوحيد الظاهر. المنطقة في المكان الخطأ تكشف الآن بدل أن تغطي.","out.resize":"تصغير عند الحفظ","out.resizeFull":"الحجم الكامل","out.resizeHint":"الملف الأصغر يحمل أقل مما نجا من الطمس. لا يُصلح حجبًا ضعيفًا، لكنه يتخلّص من تفاصيل ينطلق منها المهاجم.","snap.none":"لم يُعثر على نص تحت تلك المنطقة.","snap.done":"تمت المحاذاة مع النص تحتها.","plat.heading":"التحضير لـ","plat.none":"اختر وجهة…","plat.applied":"تم الضبط على {format} بحجم {size} بكسل لـ {name}.","plat.fullSize":"تم الضبط على {format} بالحجم الكامل لـ {name}.","list.heading":"قبل النشر","list.intro":"الوجه المطموس بجوار بطاقة اسم ما زال يحدّد صاحبه. هذه الأشياء التسعة التي يغفل عنها الناس.","list.i1":"أرقام المنازل ولافتات الشوارع","list.i2":"لوحات المركبات","list.i3":"بطاقات الأسماء والشارات والزي","list.i4":"شعارات المدارس وصور الفصول","list.i5":"الشاشات وأجهزة العرض والهواتف الظاهرة","list.i6":"الباركود ورموز QR والتذاكر","list.i7":"البطاقات والمستندات وأرقام الحسابات","list.i8":"الأوشام والعلامات المميزة","list.i9":"الانعكاسات في النوافذ والمرايا والنظارات","list.faces":"{found} وجه مكتشف · {covered} مغطى · {kept} مُبقى","list.meta":"ستُزال {count} عناصر بيانات وصفية","attack.button":"اعرض ما تبقّى","attack.heading":"ما تبقّى من هذا الحجب","attack.pixelate":"الفسيفساء صورة مصغّرة. هذه هي الصورة مكبّرة — لم يُستخرج شيء، كانت موجودة أصلًا.","attack.blur":"الطمس يُضعف التفاصيل ولا يزيلها. هذه المنطقة نفسها مع تمديد التباين — أرخص استرجاع ممكن.","attack.none":"اختر أولًا منطقة مطموسة أو مبكسلة. الشريط الأسود لا يترك ما يُعرض.","attack.close":"إغلاق"}</script>
+    <script type="module" src="../assets/js/app.js"></script>
+  </body>
+</html>
