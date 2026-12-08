@@ -12,7 +12,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 import {
-  LOCALES, DEFAULT_LOCALE, BUILD_YEAR, absoluteUrl, USING_PLACEHOLDER_URL, SITE_URL,
+  LOCALES, DEFAULT_LOCALE, BUILD_YEAR, BUILD_ISO, absoluteUrl, USING_PLACEHOLDER_URL, SITE_URL,
 } from './site.config.js';
 import {
   allPages, pagePath,
@@ -23,7 +23,7 @@ import { landingContent, pageName, slugFor } from './landing-content.js';
 import {
   ROOT, OG_IMAGE_PATH, cssVersion, escapeHtml, escapeJsonForScript,
   loadDictionary, applyTranslationTokens, fill, hreflangTags, ogAlternates,
-  langLinks, langOptions, footerLangs, ga4Snippet, adsenseSnippet, adSlot,
+  langLinks, langOptions, footerLangs, ga4Snippet, preconnectTags, adsenseSnippet, adSlot,
   assetPrefix, assertNoTokensLeft, landingJsonLd, runtimeDict,
   LANDING_RUNTIME_PREFIXES,
 } from './render-utils.js';
@@ -144,7 +144,9 @@ async function main() {
         name: content.heading,
         description: content.description,
         faqs: content.faqs,
+        dateModified: BUILD_ISO,
       }),
+      '{{PRECONNECT}}': preconnectTags(),
       '{{GA4}}': ga4Snippet(prefix),
       '{{ADS_HEAD}}': adsenseSnippet(prefix),
       '{{AD_MID}}': adSlot('mid'),

@@ -14,8 +14,25 @@ import {
   ADSENSE_SLOTS,
   OG_IMAGE_PATH,
   BUILD_YEAR,
+  BUILD_ISO,
   absoluteUrl,
 } from './site.config.js';
+
+import {
+  publisherNode,
+  webSiteNode,
+  imageNode,
+  webPageNode,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  preconnectTags,
+  imageId,
+  pageId,
+  PUBLISHER_ID,
+  WEBSITE_ID,
+  ref,
+} from './seo.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -349,12 +366,12 @@ export function featureList(dict) {
   return FEATURE_KEYS.map((key) => dict[key]);
 }
 
-export function appJsonLd({ locale, dict, canonical }) {
+export function appJsonLd({ locale, dict, canonical, dateModified }) {
   const faqs = faqEntries(dict);
 
   const app = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': ['WebApplication', 'SoftwareApplication'],
+    '@id': `${canonical}#app`,
     name: dict['app.name'],
     alternateName: dict['meta.title'],
     url: canonical,
@@ -365,72 +382,106 @@ export function appJsonLd({ locale, dict, canonical }) {
     inLanguage: locale.code,
     isAccessibleForFree: true,
     isFamilyFriendly: true,
-    image: `${SITE_URL}/${OG_IMAGE_PATH}`,
+    image: ref(imageId(canonical)),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: featureList(dict),
     permissions: 'none',
     storageRequirements: 'Local browser storage only',
+    publisher: ref(PUBLISHER_ID),
+    isPartOf: ref(WEBSITE_ID),
+    ...(dateModified ? { dateModified } : {}),
   };
 
-  const blocks = [app];
-
-  if (faqs.length) {
-    blocks.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      inLanguage: locale.code,
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    });
-  }
-
-  return escapeJsonForScript(JSON.stringify(blocks));
+  return escapeJsonForScript(
+    JSON.stringify(
+      graph([
+        ...siteNodes({ locale, dict }),
+        imageNode({
+          canonical,
+          url: `${SITE_URL}/${OG_IMAGE_PATH}`,
+          caption: dict['meta.ogTitle'] || dict['meta.title'],
+        }),
+        webPageNode({
+          canonical,
+          name: dict['meta.title'],
+          description: dict['meta.description'],
+          inLanguage: locale.code,
+          about: `${canonical}#app`,
+          dateModified,
+        }),
+        app,
+        faqNode({ canonical, inLanguage: locale.code, faqs }),
+      ]),
+    ),
+  );
 }
 
-export function landingJsonLd({ locale, dict, canonical, name, description, faqs = [] }) {
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: dict['app.name'],
-        item: absoluteUrl(locale.dir),
-      },
-      { '@type': 'ListItem', position: 2, name, item: canonical },
+/** The site-wide nodes every page repeats so that its references resolve. */
+export function siteNodes({ locale, dict, withContact = false }) {
+  return [
+    publisherNode({ logoUrl: `${SITE_URL}/${OG_IMAGE_PATH}`, withContact }),
+    webSiteNode({
+      name: dict['app.name'],
+      alternateName: dict['meta.title'],
+      description: dict['meta.description'],
+      inLanguage: locale.code,
+    }),
+  ];
+}
+
+/**
+ * A landing page: the same site-wide nodes, plus this page, its breadcrumb and
+ * its FAQ, cross-referenced by `@id` rather than repeated inline.
+ */
+export function landingJsonLd({ locale, dict, canonical, name, description, faqs = [], dateModified }) {
+  const crumb = breadcrumbNode({
+    canonical,
+    items: [
+      { name: dict['app.name'], url: absoluteUrl(locale.dir) },
+      { name, url: canonical },
     ],
-  };
+  });
 
-  const page = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name,
-    description,
-    url: canonical,
-    inLanguage: locale.code,
-    isPartOf: { '@type': 'WebSite', name: dict['app.name'], url: absoluteUrl(locale.dir) },
-  };
-
-  const blocks = [breadcrumb, page];
-
-  if (faqs.length) {
-    blocks.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      inLanguage: locale.code,
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    });
-  }
-
-  return escapeJsonForScript(JSON.stringify(blocks));
+  return escapeJsonForScript(
+    JSON.stringify(
+      graph([
+        ...siteNodes({ locale, dict }),
+        imageNode({ canonical, url: `${SITE_URL}/${OG_IMAGE_PATH}`, caption: name }),
+        crumb,
+        webPageNode({
+          canonical,
+          name,
+          description,
+          inLanguage: locale.code,
+          dateModified,
+          breadcrumbId: crumb['@id'],
+        }),
+        faqNode({ canonical, inLanguage: locale.code, faqs }),
+      ]),
+    ),
+  );
 }
 
-export { LOCALES, DEFAULT_LOCALE, SITE_URL, GA4_ID, OG_IMAGE_PATH, BUILD_YEAR, absoluteUrl };
+export {
+  LOCALES,
+  DEFAULT_LOCALE,
+  SITE_URL,
+  GA4_ID,
+  OG_IMAGE_PATH,
+  BUILD_YEAR,
+  absoluteUrl,
+  preconnectTags,
+  publisherNode,
+  webSiteNode,
+  imageNode,
+  webPageNode,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  imageId,
+  pageId,
+  ref,
+  PUBLISHER_ID,
+  WEBSITE_ID,
+  BUILD_ISO,
+};

@@ -60,6 +60,12 @@ import {
   assertNoTokensLeft,
   runtimeDict,
   LANDING_RUNTIME_PREFIXES,
+  preconnectTags,
+  publisherNode,
+  webSiteNode,
+  webPageNode,
+  breadcrumbNode,
+  graph,
 } from './render-utils.js';
 
 const SRC = path.join(ROOT, 'src');
@@ -109,22 +115,41 @@ function renderSections(sections, context) {
  * block: inventing questions nobody asked to win a rich result is the kind of
  * thing that gets structured data ignored site-wide.
  */
-function legalJsonLd({ canonical, name, description, dict, locale }) {
-  return escapeJsonForScript(JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name,
-    description,
-    url: canonical,
-    inLanguage: locale.code,
-    isPartOf: { '@type': 'WebSite', name: dict['app.name'], url: `${SITE_URL}/` },
-    publisher: {
-      '@type': 'Person',
-      name: PUBLISHER.name,
-      email: PUBLISHER.email,
-      address: { '@type': 'PostalAddress', addressLocality: 'Trichy', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
-    },
-  }));
+function legalJsonLd({ canonical, name, description, dict, locale, dateModified }) {
+  const crumb = breadcrumbNode({
+    canonical,
+    items: [
+      { name: dict['app.name'], url: absoluteUrl(locale.dir) },
+      { name, url: canonical },
+    ],
+  });
+
+  // These four are the pages where a reader is actually looking for who runs
+  // the site, so this is where the publisher node carries the contact detail
+  // rather than on all several hundred pages. The `@id` is the one every other
+  // page references, so the two descriptions merge into one person.
+  return escapeJsonForScript(
+    JSON.stringify(
+      graph([
+        publisherNode({ logoUrl: `${SITE_URL}/${OG_IMAGE_PATH}`, withContact: true }),
+        webSiteNode({
+          name: dict['app.name'],
+          description: dict['meta.description'],
+          inLanguage: locale.code,
+        }),
+        crumb,
+        webPageNode({
+          canonical,
+          name,
+          description,
+          inLanguage: locale.code,
+          hasImage: false,
+          dateModified,
+          breadcrumbId: crumb['@id'],
+        }),
+      ]),
+    ),
+  );
 }
 
 async function main() {
@@ -212,7 +237,8 @@ async function main() {
         '{{PAGE_H1}}': escapeHtml(title),
         '{{BREADCRUMB}}': escapeHtml(title),
         '{{PAGE_BODY}}': body,
-        '{{JSONLD}}': legalJsonLd({ canonical, name: title, description, dict, locale }),
+        '{{JSONLD}}': legalJsonLd({ canonical, name: title, description, dict, locale, dateModified: today }),
+        '{{PRECONNECT}}': preconnectTags(),
         '{{GA4}}': ga4Snippet(prefix),
         // No adverts on the legal pages. A privacy policy wrapped in the
         // advertising it describes reads badly, and these pages are what a
