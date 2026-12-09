@@ -238,6 +238,153 @@ export function graph(nodes) {
 }
 
 // ---------------------------------------------------------------------------
+// Normalising an existing list of blocks into a graph
+// ---------------------------------------------------------------------------
+
+/**
+ * Which fragment id a node of a given type gets.
+ *
+ * Fixed per type rather than per call, so the `@id` a page gives its
+ * application node is the same string another page uses to refer to it.
+ */
+const FRAGMENT_BY_TYPE = {
+  WebApplication: 'app',
+  SoftwareApplication: 'app',
+  MobileApplication: 'app',
+  Game: 'game',
+  VideoGame: 'game',
+  HowTo: 'howto',
+  FAQPage: 'faq',
+  BreadcrumbList: 'breadcrumb',
+  Dataset: 'dataset',
+  ItemList: 'list',
+};
+
+/** Types the shared site-wide nodes already cover, so a copy is dropped. */
+const SUPERSEDED = new Set(['WebSite', 'Organization', 'ImageObject']);
+
+/** Types that describe the page itself rather than a thing on it. */
+const PAGE_TYPES = new Set(['WebPage', 'CollectionPage', 'ItemPage', 'AboutPage', 'ContactPage', 'FAQPage']);
+
+const typeOf = (node) => (Array.isArray(node['@type']) ? node['@type'][0] : node['@type']);
+
+/**
+ * Turn a project's hand-written list of JSON-LD blocks into one graph.
+ *
+ * Most of the family authors structured data as an array of self-contained
+ * blocks, each with its own `@context` and no `@id`. That is valid, and it is
+ * also the reason a 300-page site describes 300 unrelated publishers: nodes
+ * without an `@id` cannot be merged, and blocks with no references between
+ * them give a parser no reason to believe the HowTo and the page it is on are
+ * connected.
+ *
+ * Rather than rewrite every builder's node authoring -- eight projects, three
+ * builders each, all slightly different -- this takes whatever blocks a
+ * builder already produces and does the joining:
+ *
+ *   - strips each block's `@context` (the graph carries one for all of them)
+ *   - gives each an `@id` derived from its type, if it has none
+ *   - prepends the shared publisher, WebSite, ImageObject and WebPage nodes
+ *   - drops a block that duplicates one of those shared nodes
+ *   - rewrites a string `image` into a reference to the one ImageObject
+ *   - points the WebPage at its breadcrumb and at whatever the page is about
+ *
+ * `blocks` keeps its project-specific contents untouched otherwise: the Game's
+ * genre, the HowTo's steps, the application's featureList are all the
+ * project's own business.
+ */
+export function pageGraph({
+  canonical,
+  locale,
+  dict,
+  blocks = [],
+  imageUrl,
+  name,
+  description,
+  dateModified,
+  hasImage = true,
+  withContact = false,
+  siteName,
+  siteAlternateName,
+  // Extra properties for the WebPage node itself, for the cases where what a
+  // page is about is a plain `Thing` with no identity of its own worth
+  // hoisting to a node (a network name, a format). Anything with an `@id`
+  // belongs in `blocks` instead, so other pages can point at it.
+  pageExtra,
+}) {
+  const inLanguage = locale && locale.code;
+  const useImage = hasImage && Boolean(imageUrl);
+
+  const normalised = [];
+  let mainEntityId = null;
+  let breadcrumbId = null;
+  let suppliedPage = null;
+
+  for (const original of blocks) {
+    if (!original) continue;
+    const node = { ...original };
+    delete node['@context'];
+
+    const type = typeOf(node);
+    if (SUPERSEDED.has(type)) continue;
+
+    // The page's own node is merged into the canonical WebPage below rather
+    // than added twice.
+    if (type && PAGE_TYPES.has(type) && type !== 'FAQPage') {
+      suppliedPage = node;
+      continue;
+    }
+
+    if (!node['@id']) {
+      const fragment = FRAGMENT_BY_TYPE[type];
+      if (fragment) node['@id'] = `${canonical}#${fragment}`;
+    }
+
+    // A bare URL string here is a second, competing description of an image
+    // the page already describes properly.
+    if (useImage && typeof node.image === 'string') node.image = ref(imageId(canonical));
+
+    // An inline publisher is an anonymous entity per page; point at the real one.
+    if (node.publisher && !node.publisher['@id']) node.publisher = ref(PUBLISHER_ID);
+    if (node.isPartOf && !node.isPartOf['@id']) node.isPartOf = ref(WEBSITE_ID);
+
+    if (type === 'BreadcrumbList') breadcrumbId = node['@id'];
+    else if (type !== 'FAQPage' && !mainEntityId && node['@id']) {
+      mainEntityId = node['@id'];
+      if (!node.isPartOf) node.isPartOf = ref(WEBSITE_ID);
+      if (!node.publisher) node.publisher = ref(PUBLISHER_ID);
+    }
+
+    normalised.push(node);
+  }
+
+  const page = webPageNode({
+    canonical,
+    name: name ?? (suppliedPage && suppliedPage.name),
+    description: description ?? (suppliedPage && suppliedPage.description),
+    inLanguage,
+    hasImage: useImage,
+    about: mainEntityId || undefined,
+    dateModified,
+    breadcrumbId: breadcrumbId || undefined,
+    extra: pageExtra,
+  });
+
+  return graph([
+    publisherNode({ logoUrl: imageUrl, withContact }),
+    webSiteNode({
+      name: siteName ?? (dict && dict['app.name']),
+      alternateName: siteAlternateName,
+      description: dict && dict['meta.description'],
+      inLanguage,
+    }),
+    useImage ? imageNode({ canonical, url: imageUrl, caption: name }) : null,
+    page,
+    ...normalised,
+  ]);
+}
+
+// ---------------------------------------------------------------------------
 // Connection hints
 // ---------------------------------------------------------------------------
 

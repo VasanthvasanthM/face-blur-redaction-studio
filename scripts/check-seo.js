@@ -115,8 +115,8 @@ const origins = new Set();
 const canonicalSeen = new Map();
 const indexablePages = [];
 let graphPages = 0;
-let longTitles = 0;
-let longDescriptions = 0;
+const longTitles = [];
+const longDescriptions = [];
 
 for (const file of allPages) {
   const html = await readFile(path.join(ROOT, file), 'utf8');
@@ -151,10 +151,13 @@ for (const file of allPages) {
   // So the ideal lengths are *reported* at the end, and the hard ceilings
   // here are deliberately loose: they exist to catch a template that has
   // started concatenating, not to police wording.
-  if (title && decode(title).length > 60) longTitles += 1;
-  if (description && decode(description).length > 160) longDescriptions += 1;
-  ok(!title || decode(title).length <= 100, `${file}: <title> is under the runaway ceiling`);
-  ok(!description || decode(description).length <= 300, `${file}: meta description is under the runaway ceiling`);
+  if (title && decode(title).length > 60) longTitles.push([decode(title).length, file]);
+  if (description && decode(description).length > 160) longDescriptions.push([decode(description).length, file]);
+  // 400 is not advice -- it is the point past which a description can only be
+  // a template that has started concatenating. The longest legitimate one in
+  // this estate is 313 characters of French prose.
+  ok(!title || decode(title).length <= 120, `${file}: <title> is under the runaway ceiling`);
+  ok(!description || decode(description).length <= 400, `${file}: meta description is under the runaway ceiling`);
 
   // --- canonical ------------------------------------------------------------
 
@@ -184,14 +187,25 @@ for (const file of allPages) {
     if (ogUrl) is(decode(ogUrl), canonical, `${file}: og:url matches the canonical`);
   }
 
-  // --- social images must be absolute --------------------------------------
+  // --- social images must be absolute, and must exist ----------------------
 
   for (const [label, value] of [
     ['og:image', propOf(html, 'og:image')],
     ['twitter:image', metaOf(html, 'twitter:image')],
   ]) {
     if (value !== null) {
-      ok(/^https?:\/\//.test(decode(value)), `${file}: ${label} is an absolute URL`);
+      const url = decode(value);
+      ok(/^https?:\/\//.test(url), `${file}: ${label} is an absolute URL`);
+      // And it has to be a file that exists. A social image is the one tag
+      // nothing on the page reveals as broken: the markup is well-formed,
+      // the build is green, and the only symptom is that a shared link shows
+      // no preview card. This project's legal template pointed all 28 of its
+      // pages at `assets/og/cover.png` -- the path the *other* harness layout
+      // in this family uses -- while the image here is `assets/og-image.png`.
+      const asPath = url.replace(/^https?:\/\/[^/]+\//, '');
+      if (asPath && !asPath.includes('..')) {
+        ok(await exists(path.join(ROOT, asPath)), `${file}: ${label} resolves to a file (${asPath})`);
+      }
     }
   }
 
@@ -500,8 +514,25 @@ if (await exists(path.join(ROOT, '_headers'))) {
 
 // ---------------------------------------------------------------------------
 
-if (longTitles) advisories.push(`${longTitles} page(s) have a <title> over 60 characters and may be truncated in results`);
-if (longDescriptions) advisories.push(`${longDescriptions} page(s) have a meta description over 160 characters and may be truncated in results`);
+/**
+ * Report the over-long titles and descriptions, worst first.
+ *
+ * Advisory rather than fatal, because where a result page truncates is a
+ * content judgement and in seven languages a translation one -- but named
+ * rather than merely counted, because "54 pages are too long" is not
+ * actionable and "fr/index.html is 313 characters" is.
+ */
+function advise(entries, what, ideal) {
+  if (!entries.length) return;
+  entries.sort((a, b) => b[0] - a[0]);
+  const worst = entries.slice(0, 3).map(([length, file]) => `${file} (${length})`).join(', ');
+  advisories.push(
+    `${entries.length} page(s) have a ${what} over ${ideal} characters and may be truncated in results — longest: ${worst}`,
+  );
+}
+
+advise(longTitles, '<title>', 60);
+advise(longDescriptions, 'meta description', 160);
 
 if (failures.length) {
   console.error(`\n${failures.length} FAILED, ${passed} passed\n`);

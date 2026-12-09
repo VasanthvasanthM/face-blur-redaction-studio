@@ -5,7 +5,7 @@
  * reach their own servers untouched on every page view.
  */
 
-const VERSION = 'fbrs-v20261208164739';
+const VERSION = 'fbrs-v20261209035321';
 const SHELL = [
   "./",
   "./assets/css/app.css",
